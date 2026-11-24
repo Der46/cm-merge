@@ -1679,13 +1679,19 @@ body.is-dragging .guide-fab {
     text-decoration: none;
     white-space: nowrap;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
-a.event-tab:hover {
-    background: var(--foam);
+/* Hover only on real hover devices, and never on the selected tab (a sticky touch hover
+   used to paint the pale hover background behind the selected tab's white text) */
+@media (hover: hover) {
+    .event-tab:not([aria-current="page"]):hover {
+        background: var(--foam);
+    }
 }
 
-.event-tab[aria-current="page"] {
+.event-tab[aria-current="page"],
+.event-tab[aria-current="page"]:hover {
     color: #fff;
     background: var(--sea-night);
     border-color: var(--sea-night);
