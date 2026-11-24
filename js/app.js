@@ -18,7 +18,7 @@ let switchToken = 0;
 
 const eventFromHash = () => {
     const id = location.hash.replace(/^#/, "");
-    return Object.prototype.hasOwnProperty.call(EVENTS, id) ? id : DEFAULT_EVENT;
+    return Object.hasOwn(EVENTS, id) ? id : DEFAULT_EVENT;
 };
 
 const markNav = (id) => {
@@ -41,7 +41,7 @@ const activate = async (id, { scroll }) => {
     currentUnmount = null;
     currentId = id;
 
-    slot.innerHTML = "";
+    slot.replaceChildren();
     slot.hidden = true;
     document.body.dataset.event = id;
     markNav(id);

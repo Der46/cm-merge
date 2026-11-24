@@ -130,7 +130,7 @@ const renderTargetOptions = () => {
     const selectedValue = targetSelect.value || String(state.targetCount || 13);
     const counts = [13];
 
-    targetSelect.innerHTML = "";
+    targetSelect.replaceChildren();
 
     counts.forEach((count) => {
         const option = document.createElement("option");
@@ -232,9 +232,15 @@ const getItemByValue = (value) => {
 };
 
 const createTokenElement = (item, mode, cellIndex) => {
-    const token = document.createElement("div");
+    const isPalette = mode === "palette";
+    const token = document.createElement(isPalette ? "button" : "span");
     token.className = "token";
     token.draggable = false;
+
+    if (isPalette) {
+        token.type = "button";
+        token.setAttribute("aria-pressed", String(state.selectedValue === item.value));
+    }
     token.dataset.value = String(item.value);
     token.dataset.mode = mode;
 
@@ -248,21 +254,20 @@ const createTokenElement = (item, mode, cellIndex) => {
         token.classList.add("selected");
     }
 
-    const power = document.createElement("div");
+    const power = document.createElement("span");
     power.className = "token-power";
     power.textContent = `Lv.${item.level}`;
 
-    const icon = document.createElement("div");
+    const icon = document.createElement("span");
     icon.className = "token-icon";
+    icon.setAttribute("aria-hidden", "true");
     icon.textContent = item.icon;
 
-    const value = document.createElement("div");
+    const value = document.createElement("span");
     value.className = "token-value";
     value.textContent = formatNumber(item.value);
 
-    token.appendChild(power);
-    token.appendChild(icon);
-    token.appendChild(value);
+    token.append(power, icon, value);
 
     token.addEventListener("pointerdown", (event) => {
         if (event.button !== undefined && event.button !== 0) return;
@@ -287,8 +292,7 @@ const createTokenElement = (item, mode, cellIndex) => {
                 state.selectedValue = null;
             } else {
                 state.selectedValue = item.value;
-                state.deleteMode = false;
-                deleteModeBtn.classList.remove("active");
+                setDeleteMode(false);
             }
 
             renderPalette();
@@ -298,23 +302,36 @@ const createTokenElement = (item, mode, cellIndex) => {
     return token;
 };
 
-const renderPalette = () => {
-    paletteEl.innerHTML = "";
+// Re-rendering replaces the focused button; put keyboard focus back on its replacement
+const focusedSelector = (container, attr) => {
+    const active = document.activeElement;
+    if (!active || !container.contains(active) || !active.hasAttribute(attr)) return null;
+    return `[${attr}="${active.getAttribute(attr)}"]`;
+};
 
-    for (const item of state.items) {
-        paletteEl.appendChild(createTokenElement(item, "palette"));
-    }
+const restoreFocus = (container, selector) => {
+    if (selector) container.querySelector(selector)?.focus({ preventScroll: true });
+};
+
+const renderPalette = () => {
+    const focused = focusedSelector(paletteEl, "data-value");
+    paletteEl.replaceChildren(...state.items.map((item) => createTokenElement(item, "palette")));
+    restoreFocus(paletteEl, focused);
 };
 
 const renderBoard = () => {
-    boardEl.innerHTML = "";
+    const focused = focusedSelector(boardEl, "data-index");
+    const cells = [];
 
     for (let i = 0; i < state.board.length; i++) {
-        const cell = document.createElement("div");
+        const cell = document.createElement("button");
+        cell.type = "button";
         cell.className = "cell";
         cell.dataset.index = String(i);
 
         const value = state.board[i];
+        const position = `${Math.floor(i / state.cols) + 1}-${(i % state.cols) + 1}`;
+        cell.setAttribute("aria-label", value === null ? position : `${position}: ${formatNumber(value)}`);
 
         if (value !== null) {
             cell.classList.add("filled");
@@ -325,8 +342,9 @@ const renderBoard = () => {
                 cell.appendChild(createTokenElement(item, "cell", i));
             }
 
-            const remove = document.createElement("div");
+            const remove = document.createElement("span");
             remove.className = "cell-remove";
+            remove.setAttribute("aria-hidden", "true");
             remove.textContent = "×";
             cell.appendChild(remove);
         }
@@ -372,8 +390,11 @@ const renderBoard = () => {
             removeCell(index);
         });
 
-        boardEl.appendChild(cell);
+        cells.push(cell);
     }
+
+    boardEl.replaceChildren(...cells);
+    restoreFocus(boardEl, focused);
 };
 
 const startPointerDrag = (event, payload) => {
@@ -530,9 +551,7 @@ const stopAutoScroll = () => {
 };
 
 const getCellFromPoint = (x, y) => {
-    const el = document.elementFromPoint(x, y);
-    if (!el) return null;
-    return el.closest ? el.closest(".cell") : null;
+    return document.elementFromPoint(x, y)?.closest(".cell") ?? null;
 };
 
 const updateOverCell = (x, y) => {
@@ -592,9 +611,7 @@ const cleanupPointerDrag = () => {
         } catch (err) { }
     }
 
-    if (pointerDrag.ghostEl && pointerDrag.ghostEl.parentNode) {
-        pointerDrag.ghostEl.parentNode.removeChild(pointerDrag.ghostEl);
-    }
+    pointerDrag.ghostEl?.remove();
 
     document.body.classList.remove("is-dragging");
 
@@ -619,7 +636,7 @@ const buildGame = () => {
     state.targetLevel = state.targetCount - 1; // 2^(targetCount - 1)
     state.target = 2 ** state.targetLevel;
     state.selectedValue = null;
-    state.deleteMode = false;
+    setDeleteMode(false);
     state.items = createItems(state.targetCount);
     state.board = [];
 
@@ -629,8 +646,6 @@ const buildGame = () => {
 
     lastTapIndex = null;
     lastTapAt = 0;
-
-    deleteModeBtn.classList.remove("active");
 
     renderPalette();
     renderBoard();
@@ -706,7 +721,7 @@ const getPercent = (current, target) => {
 };
 
 const renderStats = (stats) => {
-    statsListEl.innerHTML = "";
+    statsListEl.replaceChildren();
 
     let hasAny = false;
     const values = getPaletteValues(state.targetCount).reverse();
@@ -779,21 +794,20 @@ const recalc = () => {
 
     const percentText = Number.isInteger(percent) ? String(percent) : percent.toFixed(2).replace(".00", "");
     progressTextEl.textContent = `${t("progressPrefix")}${percentText}%`;
-    progressBarEl.style.width = `${Math.min(percent, 100)}%`;
+    progressBarEl.value = Math.min(percent, 100);
 
     renderStats(stats);
 };
 
+const setDeleteMode = (on) => {
+    state.deleteMode = on;
+    deleteModeBtn.classList.toggle("active", on);
+    deleteModeBtn.setAttribute("aria-pressed", String(on));
+};
+
 const toggleDeleteMode = () => {
-    state.deleteMode = !state.deleteMode;
-
-    if (state.deleteMode) {
-        state.selectedValue = null;
-        deleteModeBtn.classList.add("active");
-    } else {
-        deleteModeBtn.classList.remove("active");
-    }
-
+    setDeleteMode(!state.deleteMode);
+    if (state.deleteMode) state.selectedValue = null;
     renderPalette();
 };
 
@@ -812,37 +826,15 @@ const copyResult = () => {
         `${t("copyProgress")}${percent}\n` +
         `${t("copyStatus")}${status}`;
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-            .then(() => {
-                showToast(t("toastCopied"));
-            })
-            .catch(() => {
-                fallbackCopy(text);
-            });
-    } else {
-        fallbackCopy(text);
-    }
-};
-
-const fallbackCopy = (text) => {
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.style.position = "fixed";
-    textarea.style.left = "-9999px";
-
-    document.body.appendChild(textarea);
-    textarea.focus();
-    textarea.select();
-
-    try {
-        document.execCommand("copy");
-        showToast(t("toastCopied"));
-    } catch (err) {
-        showToast(t("toastCopyFailed"));
-    }
-
-    document.body.removeChild(textarea);
+    // Async Clipboard (HTTPS / localhost). A missing API or a denied permission lands in the failure toast.
+    (async () => {
+        try {
+            await navigator.clipboard.writeText(text);
+            showToast(t("toastCopied"));
+        } catch {
+            showToast(t("toastCopyFailed"));
+        }
+    })();
 };
 
 const showToast = (message) => {
@@ -853,6 +845,8 @@ const showToast = (message) => {
 
     toastTimer = setTimeout(() => {
         toastEl.classList.remove("show");
+        // Clear the status region afterwards so no stale message is left for screen reader browse mode
+        toastTimer = setTimeout(() => { toastEl.textContent = ""; }, 250);
     }, 1500);
 };
 
@@ -862,13 +856,10 @@ copyBtn.addEventListener("click", copyResult);
 deleteModeBtn.addEventListener("click", toggleDeleteMode);
 
 targetSelect.addEventListener("change", () => {
-    if (targetSelect.value === "custom") {
-        customTargetInput.style.display = "block";
-        if (!customTargetInput.value) {
-            customTargetInput.value = "14";
-        }
-    } else {
-        customTargetInput.style.display = "none";
+    const isCustom = targetSelect.value === "custom";
+    customTargetInput.hidden = !isCustom;
+    if (isCustom && !customTargetInput.value) {
+        customTargetInput.value = "14";
     }
     buildGame();
 });
@@ -954,7 +945,7 @@ const renderGuide = () => {
     guideTitleEl.textContent = guide.title;
     guideSubEl.textContent = guide.subtitle;
     guideCloseBtn.setAttribute("aria-label", guide.close);
-    guideBodyEl.innerHTML = "";
+    guideBodyEl.replaceChildren();
 
     // Active event's own sections (e.g. Bonsai Base) come first, then the shared merge tips
     const eventSections = guideExtraProvider ? (guideExtraProvider(currentLang) || []) : [];
@@ -1016,9 +1007,18 @@ const closeGuide = () => {
 guideFab.addEventListener("click", openGuide);
 guideCloseBtn.addEventListener("click", closeGuide);
 
-guideDialog.addEventListener("click", (event) => {
-    if (event.target === guideDialog) closeGuide();
-});
+// Light dismiss comes from closedby="any" on the <dialog>; this fallback covers browsers without it (Safari).
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+    guideDialog.addEventListener("click", (event) => {
+        if (event.target !== guideDialog) return;
+
+        const rect = guideDialog.getBoundingClientRect();
+        const inside = rect.top <= event.clientY && event.clientY <= rect.bottom &&
+            rect.left <= event.clientX && event.clientX <= rect.right;
+
+        if (!inside) closeGuide();
+    });
+}
 
 guideDialog.addEventListener("close", () => {
     if (history.state && history.state.guide) history.back();
