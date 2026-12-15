@@ -161,7 +161,7 @@ const applyStaticI18n = () => {
 
     nodes.forEach((node) => {
         const key = node.getAttribute("data-i18n");
-        node.textContent = t(key).replace("{year}", String(new Date().getFullYear()));
+        node.textContent = t(key);
     });
 
     languageSelect.value = currentLang;
@@ -945,6 +945,7 @@ const renderGuide = () => {
     guideTitleEl.textContent = guide.title;
     guideSubEl.textContent = guide.subtitle;
     guideCloseBtn.setAttribute("aria-label", guide.close);
+    document.getElementById("crewClose").setAttribute("aria-label", guide.close);
     guideBodyEl.replaceChildren();
 
     // Active event's own sections (e.g. Bonsai Base) come first, then the shared merge tips

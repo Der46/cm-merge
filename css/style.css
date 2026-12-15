@@ -155,6 +155,25 @@ h1 {
     letter-spacing: 0.06em;
     white-space: nowrap;
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    position: relative;
+    min-height: 0;
+    pointer-events: auto;
+}
+
+.hero-credit:hover {
+    background: linear-gradient(180deg, #0f6b7c, #083f4a);
+}
+
+.hero-credit:active {
+    transform: translateY(2px);
+}
+
+/* Finger-sized tap area around the small credit and footer buttons */
+.hero-credit::after,
+.crew-link::after {
+    content: "";
+    position: absolute;
+    inset: -9px -4px;
 }
 
 .hero-credit-crown {
@@ -2012,5 +2031,255 @@ body.is-dragging .guide-fab {
 @media (max-width: 380px) {
     .ms-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Opening logo ---------- */
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    background: radial-gradient(circle at 50% 45%, #0a5e69, #031d24 70%);
+    animation: splashOut 0.4s ease-in 1s forwards;
+}
+
+.splash img {
+    width: min(78vw, 62vh, 460px);
+    height: auto;
+    animation: splashLogo 0.45s ease-out both;
+}
+
+@keyframes splashLogo {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes splashOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .splash,
+    .splash img {
+        animation-duration: 0.01s !important;
+    }
+}
+
+/* ---------- 大佬群 dialog ---------- */
+.crew-link {
+    position: relative;
+    min-height: 0;
+    padding: 2px;
+    border: 0;
+    border-radius: 4px;
+    color: #8a5a00;
+    background: transparent;
+    box-shadow: none;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.crew-link:hover,
+.crew-link:active {
+    color: #6b4500;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.crew {
+    width: min(520px, calc(100vw - 12px));
+    max-width: none;
+    max-height: calc(100vh - 12px);
+    max-height: calc(100dvh - 12px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    color: #fff;
+    background: radial-gradient(circle at 50% 45%, #0a5e69, #052a32 75%);
+    box-shadow: 0 24px 60px rgba(3, 29, 36, 0.5);
+    overflow: hidden;
+}
+
+.crew[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.crew:modal {
+    overscroll-behavior: contain;
+}
+
+.crew::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(3, 29, 36, 0.7);
+}
+
+.crew-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px 4px 16px;
+}
+
+.crew-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.2;
+}
+
+.crew-close,
+.crew-close:active {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    font-size: 18px;
+    line-height: 1;
+    transform: none;
+}
+
+.crew-close:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* 1 1 auto on purpose: "flex: 1" starts from a zero height and collapses in iOS Safari */
+.crew-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 8px 10px;
+}
+
+/* Always square, so the badge hotspots line up with the logo and the tabs stay put between views */
+.crew-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, calc(100vh - 90px));
+    width: min(100%, calc(100dvh - 90px));
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.crew-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    object-fit: contain;
+}
+
+.crew.is-team .crew-stage img {
+    max-height: calc(100vh - 170px);
+    max-height: calc(100dvh - 170px);
+    border-radius: 14px;
+}
+
+.crew.is-team .crew-spots {
+    display: none;
+}
+
+.crew-spot,
+.crew-spot:active {
+    position: absolute;
+    min-height: 0;
+    padding: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.crew-spot:focus-visible {
+    background: rgba(64, 224, 224, 0.24);
+    outline: 2px solid #5ff0ee;
+    outline-offset: 0;
+}
+
+.crew-spot:hover {
+    background: transparent;
+}
+
+@media (hover: hover) {
+    .crew-spot:hover {
+        background: rgba(64, 224, 224, 0.24);
+        outline: 2px solid #5ff0ee;
+        outline-offset: 0;
+    }
+}
+
+/* Measured on the 1024px source logo: badge plus its name banner */
+.crew-spot-cm { left: 6%; top: 12.3%; width: 39.4%; height: 20.7%; }
+.crew-spot-sof { left: 54.9%; top: 12.2%; width: 40.7%; height: 20.2%; }
+.crew-spot-gangster { left: 1.6%; top: 68.2%; width: 47.7%; height: 19.9%; }
+.crew-spot-cmb { left: 53.9%; top: 68.1%; width: 43.1%; height: 19.4%; }
+
+.crew-hint {
+    margin: 2px 0 8px;
+    text-align: center;
+    color: #b9dcd8;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.crew.is-team .crew-hint {
+    visibility: hidden;
+}
+
+.crew-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(0, 0.85fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 4px;
+}
+
+.crew-tab,
+.crew-tab:active {
+    padding: 0 2px;
+    border-radius: 10px;
+    color: #e6f6f3;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+    font-size: 14px;
+    white-space: nowrap;
+    transform: none;
+}
+
+.crew-tab:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.crew-tab[aria-selected="true"],
+.crew-tab[aria-selected="true"]:hover {
+    color: #3a2600;
+    background: linear-gradient(180deg, #ffe08a, #f2ad1c);
+}
+
+.crew :focus-visible {
+    outline-color: var(--bolt);
+}
+
+@media (max-width: 360px) {
+    .crew-tab {
+        font-size: 12.5px;
     }
 }

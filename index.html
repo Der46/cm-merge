@@ -13,21 +13,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Huninn&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.css?v=20261215">
 </head>
 
 <body>
-    <div id="topbar" class="topbar" aria-hidden="true">
-        <span class="topbar-title" data-i18n="heroTitle">矩陣式閃電計算器</span>
-        <span class="hero-credit">
-            <svg class="hero-credit-crown" viewBox="0 0 24 24" focusable="false">
+    <div class="splash" id="splash" aria-hidden="true"><img src="mark.webp" alt="" width="480" height="480" fetchpriority="high"></div>
+    <script>
+        // Inline so the opening logo can be skipped or removed even if the other scripts are slow
+        (() => {
+            const splash = document.getElementById("splash");
+            const remove = () => splash.remove();
+            splash.addEventListener("animationend", (event) => {
+                if (event.target === splash) remove();
+            });
+            splash.addEventListener("click", remove);
+            setTimeout(remove, 1800);
+        })();
+    </script>
+
+    <div id="topbar" class="topbar">
+        <span class="topbar-title" aria-hidden="true" data-i18n="heroTitle">矩陣式閃電計算器</span>
+        <button type="button" class="hero-credit" data-crew-open aria-haspopup="dialog">
+            <svg class="hero-credit-crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19 18H5z" fill="currentColor" stroke="#8a5600" stroke-width="1.4" stroke-linejoin="round" />
                 <circle cx="3" cy="8" r="1.6" fill="currentColor" /><circle cx="12" cy="4.5" r="1.6" fill="currentColor" /><circle cx="21" cy="8" r="1.6" fill="currentColor" />
                 <path d="M6 20.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
             </svg>
-            <span data-i18n="heroCredit">大佬群CSL製作</span>
-        </span>
-        <svg class="topbar-bolt" viewBox="0 0 24 24" focusable="false">
+            <span data-i18n="heroCredit">大佬群製作</span>
+        </button>
+        <svg class="topbar-bolt" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path fill="currentColor" stroke="#d99100" stroke-width="1" stroke-linejoin="round" d="M13.5 1.5 4.5 13.5h6l-1.5 9 9.5-12.5h-6.2z" />
         </svg>
     </div>
@@ -61,14 +75,14 @@
             </div>
             <div class="hero-title-row">
                 <h1 data-i18n="heroTitle">矩陣式閃電計算器</h1>
-                <span class="hero-credit">
+                <button type="button" class="hero-credit" data-crew-open aria-haspopup="dialog">
                     <svg class="hero-credit-crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <path d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19 18H5z" fill="currentColor" stroke="#8a5600" stroke-width="1.4" stroke-linejoin="round" />
                         <circle cx="3" cy="8" r="1.6" fill="currentColor" /><circle cx="12" cy="4.5" r="1.6" fill="currentColor" /><circle cx="21" cy="8" r="1.6" fill="currentColor" />
                         <path d="M6 20.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                     </svg>
-                    <span data-i18n="heroCredit">大佬群CSL製作</span>
-                </span>
+                    <span data-i18n="heroCredit">大佬群製作</span>
+                </button>
             </div>
             <svg class="hero-wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <path fill="currentColor" d="M0 14 C 50 2, 100 2, 150 12 S 250 24, 300 12 S 370 4, 400 10 V26 H0 Z" />
@@ -181,7 +195,7 @@
                 </a>
                 <span class="contact-hint" data-i18n="contactHint">加入 LINE 社群後，請標記 @CSL</span>
             </div>
-            <p class="footer-copy" data-i18n="footer">© 2026 大佬群CSL製作</p>
+            <p class="footer-copy">Copyright © <span id="footerYear">2026</span> <button type="button" class="crew-link" data-crew-open aria-haspopup="dialog">大佬群</button> 製作</p>
         </footer>
     </main>
 
@@ -207,10 +221,37 @@
         <div id="guideBody" class="guide-body"></div>
     </dialog>
 
+    <dialog id="crewDialog" class="crew" closedby="any" aria-labelledby="crewTitle">
+        <div class="crew-head">
+            <h2 id="crewTitle">大佬群</h2>
+            <button type="button" id="crewClose" class="crew-close" aria-label="關閉">✕</button>
+        </div>
+        <div class="crew-body">
+            <div id="crewPanel" class="crew-stage" role="tabpanel" aria-labelledby="crewTab0">
+                <img id="mkImg" src="mark.webp" alt="大佬群" width="480" height="480">
+                <div class="crew-spots">
+                    <button type="button" class="crew-spot crew-spot-cm" data-team="0" aria-label="CM大佬群"></button>
+                    <button type="button" class="crew-spot crew-spot-sof" data-team="1" aria-label="SOF大佬群"></button>
+                    <button type="button" class="crew-spot crew-spot-gangster" data-team="2" aria-label="Gangster大佬群"></button>
+                    <button type="button" class="crew-spot crew-spot-cmb" data-team="3" aria-label="CM.B大佬群"></button>
+                </div>
+            </div>
+            <p class="crew-hint" data-i18n="teamHint">點選隊伍查看</p>
+            <div class="crew-tabs" role="tablist" aria-labelledby="crewTitle">
+                <button type="button" role="tab" id="crewTab0" class="crew-tab" data-team="-1" aria-controls="crewPanel" aria-selected="true" tabindex="0">大佬群</button>
+                <button type="button" role="tab" id="crewTab1" class="crew-tab" data-team="0" aria-controls="crewPanel" aria-selected="false" tabindex="-1">CM</button>
+                <button type="button" role="tab" id="crewTab2" class="crew-tab" data-team="1" aria-controls="crewPanel" aria-selected="false" tabindex="-1">SOF</button>
+                <button type="button" role="tab" id="crewTab3" class="crew-tab" data-team="2" aria-controls="crewPanel" aria-selected="false" tabindex="-1">Gangster</button>
+                <button type="button" role="tab" id="crewTab4" class="crew-tab" data-team="3" aria-controls="crewPanel" aria-selected="false" tabindex="-1">CM.B</button>
+            </div>
+        </div>
+    </dialog>
+
     <div id="toast" class="toast" role="status"></div>
 
     <script src="./js/merge-core.js" defer></script>
     <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/crew.js"></script>
 </body>
 
 </html>

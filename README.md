@@ -5,7 +5,7 @@
 <h1 align="center">合併島嶼矩陣閃電計算器</h1>
 
 <p align="center">
-  合併島嶼（Merge Island）的閃電需求計算工具 · 大佬群CSL製作
+  合併島嶼（Merge Island）的閃電需求計算工具 · 大佬群製作
 </p>
 
 ---
@@ -19,6 +19,7 @@
 - **多語系**：中文、English、Tiếng Việt、日本語、한국어、ไทย、Bahasa Indonesia、Español、Português。
 - **行動裝置友善**：支援觸控拖曳，可加入主畫面當作 App 使用。
 - **攻略小幫手**：右下角的圓形按鈕打開合併攻略，內容會依語言和活動切換。
+- **大佬群視窗**：開啟網頁時播放 logo 動畫；點標題旁或頁尾的「大佬群」可查看四個隊伍。
 - **活動切換**：標題下方可切換「合併島嶼」、「盆栽基地」與「遊戲中心」；合併計算器是共用的，切換活動不會清掉矩陣。
 
 ## 活動
@@ -60,6 +61,8 @@ python -m http.server 8000
 | `css/style.css` | 全站樣式 |
 | `js/merge-core.js` | 合併計算器與攻略（所有活動共用），並提供 `window.MergeCore` 給活動模組使用 |
 | `js/app.js` | 依網址 `#活動` 載入對應的活動模組 |
+| `js/crew.js` | 大佬群 logo 視窗：徽章熱區與隊伍切換 |
+| `mark.webp`、`team-*.webp` | 大佬群 logo 與四個隊伍截圖 |
 | `js/events/reward-kit.js` | 各活動共用：獎勵圖示（SVG）、獎勵名稱、關卡格子 |
 | `js/events/bonsai.js` | 盆栽基地的獎勵一覽 |
 | `js/events/game-center.js` | 遊戲中心的獎勵一覽與兌換台 |
