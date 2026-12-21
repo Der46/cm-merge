@@ -4,7 +4,7 @@ import { loadJson, barPanel, mountEvent } from "./reward-kit.js";
 
 const BARS = [
     { id: "blitz", titleKey: "blitzTitle", descKey: "blitzDesc", currency: "lotus" },
-    { id: "fish", titleKey: "fishTitle", descKey: "fishDesc", currency: "fish" }
+    { id: "fish", titleKey: "fishTitle", descKey: "fishDesc", currency: "fish", isShared: true }
 ];
 
 let cache = null;
@@ -34,7 +34,8 @@ export async function mount(slot, core) {
             desc: strings[bar.descKey],
             milestones: data[bar.id].milestones,
             strings,
-            core
+            core,
+            isShared: bar.isShared
         }))
     });
 }

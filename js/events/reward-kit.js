@@ -202,8 +202,9 @@ export const panelShell = ({ idBase, currency, title, desc }) => {
     return { panel, body };
 };
 
-// A milestone bar: per-level cost, prize art and running total; the last level is the grand prize
-export const barPanel = ({ idBase, currency, title, desc, milestones, strings, core }) => {
+// A milestone bar: per-level cost, prize art and running total; the last level is the grand prize.
+// isShared: two partners fill the bar together, so each one's half of the total is shown above the levels
+export const barPanel = ({ idBase, currency, title, desc, milestones, strings, core, isShared = false }) => {
     const { panel, body } = panelShell({ idBase, currency, title, desc });
     const grid = makeEl("ol", "ms-grid");
     let total = 0;
@@ -226,6 +227,13 @@ export const barPanel = ({ idBase, currency, title, desc, milestones, strings, c
         );
         grid.appendChild(cell);
     });
+
+    if (isShared) {
+        body.appendChild(makeEl("p", "split-note", fill(strings.split, {
+            total: core.formatNumber(total),
+            half: core.formatNumber(Math.ceil(total / 2))
+        })));
+    }
 
     body.appendChild(grid);
     return panel;

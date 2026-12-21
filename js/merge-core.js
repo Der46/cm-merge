@@ -37,8 +37,6 @@ const progressTextEl = document.getElementById("progressText");
 const statusTextEl = document.getElementById("statusText");
 const progressBarEl = document.getElementById("progressBar");
 const statsListEl = document.getElementById("statsList");
-const topbarMissingEl = document.getElementById("topbarMissing");
-const topbarMissingValueEl = document.getElementById("topbarMissingValue");
 const toastEl = document.getElementById("toast");
 
 const icons = [
@@ -810,9 +808,6 @@ const recalc = () => {
     missingValueEl.textContent = formatNumber(missing);
     missingValueEl.classList.toggle("is-long", missing >= 100000);
     missingNoteEl.hidden = missing > 0;
-    topbarMissingValueEl.textContent = formatNumber(missing);
-    topbarMissingEl.classList.toggle("done", missing === 0);
-    topbarMissingEl.setAttribute("aria-label", `${t("missingLightning")} ${formatNumber(missing)}`);
 
     if (missing === 0) {
         missingCardEl.classList.remove("missing");
