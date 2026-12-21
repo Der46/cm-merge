@@ -2061,19 +2061,19 @@ button.hub-open:focus-visible {
     flex: 1 1 0;
     min-width: 0;
     min-height: 44px;
+    padding-inline: 8px 4px;
     text-overflow: ellipsis;
 }
 
-@media (max-width: 359px) {
-    .pass-zone-icon {
-        display: none;
-    }
+/* Computers follow this size in the open list; phones use their own */
+.pass-zone-select :is(option, optgroup) {
+    font-size: 14px;
 }
 
 .pass-season {
     flex: 0 1 auto;
-    max-width: 34%;
-    padding: 4px 8px;
+    max-width: 30%;
+    padding: 4px 5px;
     border-radius: 10px;
     font-size: 12px;
     font-weight: 800;
@@ -2083,6 +2083,17 @@ button.hub-open:focus-visible {
 
 .pass-season:empty {
     display: none;
+}
+
+/* Small phones: the chosen zone must fit on one line */
+@media (max-width: 389px) {
+    .pass-zone-icon {
+        display: none;
+    }
+
+    .pass-season {
+        max-width: 26%;
+    }
 }
 
 .pass-season.is-summer {

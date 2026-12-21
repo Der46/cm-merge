@@ -2,10 +2,10 @@
 // (bottom left) the token shop (4 stands × 4 items bought in order, plus a bonus for buying all 16) and
 // Gamer Madness (bottom right) the main bar (24 levels); the rest are pictures only.
 
-import { loadJson, milestoneList, mountEvent, makeEl, fill, icon, prizeArt, prizeLabel } from "./reward-kit.js?v=20261222f";
-import { rewardSheet, openSheet, hubPanel } from "./hub-kit.js?v=20261222f";
-import { gameCenterHub } from "./game-center-hub.js?v=20261222f";
-import { dailyPass } from "./daily-pass.js?v=20261222f";
+import { loadJson, milestoneList, mountEvent, makeEl, fill, icon, prizeArt, prizeLabel } from "./reward-kit.js?v=20261222g";
+import { rewardSheet, openSheet, hubPanel } from "./hub-kit.js?v=20261222g";
+import { gameCenterHub } from "./game-center-hub.js?v=20261222g";
+import { dailyPass } from "./daily-pass.js?v=20261222g";
 
 let cache = null;
 

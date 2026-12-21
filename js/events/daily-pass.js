@@ -2,10 +2,10 @@
 // a timed event. The data holds wall-clock times in the pass's own time zone; every mission is turned into a real
 // moment and shown in the chosen zone, where it can fall on another day. Clock changes are handled per mission.
 
-import { makeEl, fill, icon } from "./reward-kit.js?v=20261222f";
+import { makeEl, fill, icon } from "./reward-kit.js?v=20261222g";
 import {
     MINUTE_MS, DAY_MS, toLocal, toInstant, mondayOf, seasonOf, changesBetween, deviceZone, savedZone, saveZone, zoneOptions
-} from "./time-zone.js?v=20261222f";
+} from "./time-zone.js?v=20261222g";
 
 const MONDAY = Date.UTC(2024, 0, 1);
 
@@ -114,7 +114,7 @@ export const dailyPass = (pass, strings, lang) => {
     label.htmlFor = select.id;
     season.htmlFor = select.id;
 
-    const options = zoneOptions([device, start], lang, Date.now());
+    const options = zoneOptions([device, start], strings.cities ?? {}, Date.now());
     select.append(
         zoneGroup(strings.device, options.filter(({ zone }) => zone === device)),
         zoneGroup(strings.others, options.filter(({ zone }) => zone !== device))

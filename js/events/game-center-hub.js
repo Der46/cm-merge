@@ -1,7 +1,7 @@
 // Game Center start screen, drawn after the in-game one: a purple console on a round rug with four cartridges.
 // Daily Pass (top left), Play Zone (bottom left) and Gamer Madness (bottom right) open a sheet; the rest are pictures only.
 
-import { coin, gamepad, cartridge, consoleArt, picture, opener, hubFrame, DAILY, GAMER } from "./hub-kit.js?v=20261222f";
+import { coin, gamepad, cartridge, consoleArt, picture, opener, hubFrame, DAILY, GAMER } from "./hub-kit.js?v=20261222g";
 
 const book = (x, width, height, color, band) =>
     `<rect x="${x}" y="${43 - height}" width="${width}" height="${height}" rx="1.5" fill="${color}"/><path d="M${x} ${49 - height}h${width}M${x} 38h${width}" stroke="${band}" stroke-width="2"/>`;

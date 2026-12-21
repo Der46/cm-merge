@@ -3,7 +3,7 @@
 // All artwork is static markup (no user data goes into it). Labels are HTML, so they translate and wrap.
 // Places: "tl", "tr", "center", "bl", "br".
 
-import { makeEl, icon } from "./reward-kit.js?v=20261222f";
+import { makeEl, icon } from "./reward-kit.js?v=20261222g";
 
 export const svg = (viewBox, className, body) =>
     `<svg class="${className}" viewBox="${viewBox}" aria-hidden="true" focusable="false">${body}</svg>`;

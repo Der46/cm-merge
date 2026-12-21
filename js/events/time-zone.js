@@ -105,22 +105,12 @@ const offsetText = (offset) => {
     return `UTC${offset < 0 ? "−" : "+"}${Math.floor(minutes / 60)}${rest ? `:${String(rest).padStart(2, "0")}` : ""}`;
 };
 
-// "UTC−5 New York · Eastern Time": the city comes first because narrow phones cut the end.
-// The zone's name comes translated from the browser.
-const zoneLabel = (zone, lang, instant) => {
-    const city = zone.split("/").pop().replaceAll("_", " ");
-    let name = "";
-    try {
-        name = new Intl.DateTimeFormat(lang, { timeZone: zone, timeZoneName: "longGeneric" })
-            .formatToParts(instant).find(({ type }) => type === "timeZoneName").value;
-    } catch {
-        // older browsers do not know longGeneric: offset and city are enough
-    }
-    return [offsetText(offsetAt(instant, zone)), city, name && `· ${name}`].filter(Boolean).join(" ");
-};
+// "UTC−5 New York". Kept this short on purpose: phones draw the open list in their own large type and wrap longer lines.
+const zoneLabel = (zone, cities, instant) =>
+    `${offsetText(offsetAt(instant, zone))} ${cities[zone] ?? zone.split("/").pop().replaceAll("_", " ")}`;
 
 // West to east, each { zone, label }
-export const zoneOptions = (extra, lang, instant) =>
+export const zoneOptions = (extra, cities, instant) =>
     [...new Set([...extra, ...ZONES])]
-        .map((zone) => ({ zone, label: zoneLabel(zone, lang, instant), offset: offsetAt(instant, zone) }))
+        .map((zone) => ({ zone, label: zoneLabel(zone, cities, instant), offset: offsetAt(instant, zone) }))
         .sort((a, b) => a.offset - b.offset);
