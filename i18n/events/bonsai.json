@@ -21,7 +21,7 @@
                 "points": [
                     "收集**粉紅代幣**累積點數，每次最多 **15** 個",
                     "共 24 關，最後主獎是 **70,000 次旋轉**",
-                    "下方列出每一關的獎勵、需求與累計數量"
+                    "點左上角的卡匣，可查看每一關的獎勵、需求與累計數量"
                 ]
             },
             {
@@ -34,10 +34,14 @@
             }
         ],
         "total": "累計 {n}",
-        "split": "兩人各出一半：全部 {total}，每人 {half}"
+        "split": "兩人各出一半：全部 {total}，每人 {half}",
+        "hubOpen": "查看獎勵",
+        "hubGarden": "獎勵花園",
+        "hubDaily": "每日通行證",
+        "hubGamer": "玩家通行證"
     },
     "en": {
-        "fishTitle": "Fish bar (Merging Mates)",
+        "fishTitle": "Fish bar (Merge Mates)",
         "fishDesc": "Filled together with your partner. Merging on the board gives fish, up to 60 at a time.",
         "blitzTitle": "Bonsai Blitz",
         "blitzDesc": "Collect pink tokens to earn points, up to 15 at a time.",
@@ -58,11 +62,11 @@
                 "points": [
                     "Collect **pink tokens** to earn points, up to **15** at a time",
                     "24 levels; the main prize is **70,000 spins**",
-                    "Below you'll find every level's reward, cost and running total"
+                    "Tap the top-left cartridge to see every level's reward, cost and running total"
                 ]
             },
             {
-                "title": "Merging Mates: fish bar",
+                "title": "Merge Mates: fish bar",
                 "points": [
                     "Merging on the board gives **fish**, up to **60** at a time",
                     "This bar is completed **together with your partner**, **half the points each**",
@@ -71,7 +75,11 @@
             }
         ],
         "total": "Total {n}",
-        "split": "Half each: {total} in total, {half} per person"
+        "split": "Half each: {total} in total, {half} per person",
+        "hubOpen": "View rewards",
+        "hubGarden": "Rewards Garden",
+        "hubDaily": "Daily Pass",
+        "hubGamer": "Gamer's Pass"
     },
     "vi": {
         "fishTitle": "Thanh cá (Bạn hợp nhất)",
@@ -95,7 +103,7 @@
                 "points": [
                     "Thu thập **token hồng** để tích điểm, tối đa **15** mỗi lần",
                     "Có 24 cấp, giải chính là **70,000 lượt quay**",
-                    "Bên dưới liệt kê phần thưởng, yêu cầu và tổng tích lũy của từng cấp"
+                    "Chạm băng game góc trên bên trái để xem phần thưởng, yêu cầu và tổng tích lũy của từng cấp"
                 ]
             },
             {
@@ -108,7 +116,11 @@
             }
         ],
         "total": "Tổng {n}",
-        "split": "Mỗi người một nửa: tổng {total}, mỗi người {half}"
+        "split": "Mỗi người một nửa: tổng {total}, mỗi người {half}",
+        "hubOpen": "Xem thưởng",
+        "hubGarden": "Vườn phần thưởng",
+        "hubDaily": "Vé hằng ngày",
+        "hubGamer": "Vé game thủ"
     },
     "ja": {
         "fishTitle": "魚バー（合成パートナー）",
@@ -132,7 +144,7 @@
                 "points": [
                     "**ピンクトークン**を集めてポイントを貯める。1回最大 **15** 個",
                     "全24レベル、メイン賞品は **70,000 スピン**",
-                    "下に各レベルの報酬・必要数・累計をまとめています"
+                    "左上のカセットをタップすると、各レベルの報酬・必要数・累計が見られます"
                 ]
             },
             {
@@ -145,7 +157,11 @@
             }
         ],
         "total": "累計 {n}",
-        "split": "2人で半分ずつ：合計 {total}、1人 {half}"
+        "split": "2人で半分ずつ：合計 {total}、1人 {half}",
+        "hubOpen": "報酬を見る",
+        "hubGarden": "ごほうびガーデン",
+        "hubDaily": "デイリーパス",
+        "hubGamer": "ゲーマーパス"
     },
     "ko": {
         "fishTitle": "물고기 바(합성 파트너)",
@@ -169,7 +185,7 @@
                 "points": [
                     "**핑크 토큰**을 모아 포인트 적립, 한 번에 최대 **15**개",
                     "총 24레벨, 메인 보상은 **스핀 70,000회**",
-                    "아래에 레벨별 보상, 필요량, 누적량을 정리했습니다"
+                    "왼쪽 위 카트리지를 누르면 레벨별 보상, 필요량, 누적량을 볼 수 있습니다"
                 ]
             },
             {
@@ -182,7 +198,11 @@
             }
         ],
         "total": "누적 {n}",
-        "split": "둘이 절반씩: 총 {total}, 1인당 {half}"
+        "split": "둘이 절반씩: 총 {total}, 1인당 {half}",
+        "hubOpen": "보상 보기",
+        "hubGarden": "보상 정원",
+        "hubDaily": "데일리 패스",
+        "hubGamer": "게이머 패스"
     },
     "th": {
         "fishTitle": "แถบปลา (คู่หูรวมไอเทม)",
@@ -206,7 +226,7 @@
                 "points": [
                     "สะสม **โทเคนสีชมพู** เพื่อเก็บแต้ม ได้สูงสุดครั้งละ **15**",
                     "มีทั้งหมด 24 เลเวล รางวัลหลักคือ **70,000 สปิน**",
-                    "ด้านล่างแสดงรางวัล จำนวนที่ต้องใช้ และยอดสะสมของแต่ละเลเวล"
+                    "แตะตลับเกมมุมซ้ายบนเพื่อดูรางวัล จำนวนที่ต้องใช้ และยอดสะสมของแต่ละเลเวล"
                 ]
             },
             {
@@ -219,7 +239,11 @@
             }
         ],
         "total": "รวม {n}",
-        "split": "แบ่งคนละครึ่ง: ทั้งหมด {total} คนละ {half}"
+        "split": "แบ่งคนละครึ่ง: ทั้งหมด {total} คนละ {half}",
+        "hubOpen": "ดูรางวัล",
+        "hubGarden": "สวนรางวัล",
+        "hubDaily": "พาสรายวัน",
+        "hubGamer": "พาสเกมเมอร์"
     },
     "id": {
         "fishTitle": "Bilah ikan (Teman Gabung)",
@@ -243,7 +267,7 @@
                 "points": [
                     "Kumpulkan **token pink** untuk poin, maksimal **15** sekali",
                     "Ada 24 level, hadiah utama **70,000 spin**",
-                    "Di bawah ada hadiah, kebutuhan, dan total kumulatif setiap level"
+                    "Ketuk kaset kiri atas untuk melihat hadiah, kebutuhan, dan total kumulatif setiap level"
                 ]
             },
             {
@@ -256,7 +280,11 @@
             }
         ],
         "total": "Total {n}",
-        "split": "Bagi dua: total {total}, per orang {half}"
+        "split": "Bagi dua: total {total}, per orang {half}",
+        "hubOpen": "Lihat hadiah",
+        "hubGarden": "Taman Hadiah",
+        "hubDaily": "Pass Harian",
+        "hubGamer": "Pass Gamer"
     },
     "es": {
         "fishTitle": "Barra de peces (Compañeros de fusión)",
@@ -280,7 +308,7 @@
                 "points": [
                     "Junta **fichas rosas** para sumar puntos, hasta **15** cada vez",
                     "Son 24 niveles; el premio principal es **70,000 tiradas**",
-                    "Abajo verás la recompensa, el costo y el total acumulado de cada nivel"
+                    "Toca el cartucho de arriba a la izquierda para ver la recompensa, el costo y el total acumulado de cada nivel"
                 ]
             },
             {
@@ -293,7 +321,11 @@
             }
         ],
         "total": "Total {n}",
-        "split": "Mitad cada uno: {total} en total, {half} por persona"
+        "split": "Mitad cada uno: {total} en total, {half} por persona",
+        "hubOpen": "Ver premios",
+        "hubGarden": "Jardín de premios",
+        "hubDaily": "Pase diario",
+        "hubGamer": "Pase de jugador"
     },
     "pt": {
         "fishTitle": "Barra de peixes (Parceiros de fusão)",
@@ -317,7 +349,7 @@
                 "points": [
                     "Junte **fichas rosa** para somar pontos, até **15** por vez",
                     "São 24 níveis; o prêmio principal é **70,000 giros**",
-                    "Abaixo estão a recompensa, o custo e o total acumulado de cada nível"
+                    "Toque no cartucho do canto superior esquerdo para ver a recompensa, o custo e o total acumulado de cada nível"
                 ]
             },
             {
@@ -330,6 +362,10 @@
             }
         ],
         "total": "Total {n}",
-        "split": "Metade cada um: {total} no total, {half} por pessoa"
+        "split": "Metade cada um: {total} no total, {half} por pessoa",
+        "hubOpen": "Ver prêmios",
+        "hubGarden": "Jardim de prêmios",
+        "hubDaily": "Passe diário",
+        "hubGamer": "Passe gamer"
     }
 }

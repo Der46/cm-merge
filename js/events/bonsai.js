@@ -1,11 +1,8 @@
-// Bonsai Base (盆栽基地): reward lists for the Bonsai Blitz bar and the Merging Mates fish bar.
+// Bonsai Base (盆栽基地): the event's start screen. Bonsai Blitz (top left) and the console in the middle
+// (Merge Mates fish bar) open their reward lists in a sheet; the other cartridges are pictures only.
 
-import { loadJson, barPanel, mountEvent } from "./reward-kit.js";
-
-const BARS = [
-    { id: "blitz", titleKey: "blitzTitle", descKey: "blitzDesc", currency: "lotus" },
-    { id: "fish", titleKey: "fishTitle", descKey: "fishDesc", currency: "fish", isShared: true }
-];
+import { loadJson, milestoneList, mountEvent, makeEl } from "./reward-kit.js?v=20261222c";
+import { hubScene, rewardSheet, openSheet } from "./bonsai-hub.js?v=20261222c";
 
 let cache = null;
 
@@ -23,19 +20,26 @@ const load = async () => {
 export async function mount(slot, core) {
     const { data, text } = await load();
 
-    return mountEvent({
-        slot,
-        core,
-        text,
-        build: (strings) => BARS.map((bar) => barPanel({
-            idBase: `bonsai-${bar.id}`,
-            currency: bar.currency,
-            title: strings[bar.titleKey],
-            desc: strings[bar.descKey],
-            milestones: data[bar.id].milestones,
+    const build = (strings) => {
+        const sheet = rewardSheet();
+        const show = (id, currency, isShared) => () => openSheet(sheet, {
+            currency,
+            title: strings[`${id}Title`],
+            desc: strings[`${id}Desc`],
+            closeLabel: core.closeLabel(),
+            content: milestoneList({ milestones: data[id].milestones, strings, core, isShared })
+        });
+
+        const panel = makeEl("section", "panel hub-panel");
+        panel.setAttribute("aria-label", core.t("eventBonsai"));
+        panel.appendChild(hubScene({
             strings,
-            core,
-            isShared: bar.isShared
-        }))
-    });
+            openBlitz: show("blitz", "lotus", false),
+            openFish: show("fish", "fish", true)
+        }));
+
+        return [panel, sheet];
+    };
+
+    return mountEvent({ slot, core, text, build });
 }

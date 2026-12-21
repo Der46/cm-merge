@@ -1,12 +1,13 @@
 // Event shell: picks the active merge event from the URL hash (#island, #bonsai, ...).
 // The merge calculator belongs to the island page only (hidden by CSS elsewhere) and keeps its board while
 // another event is open; the other events are reward look-ups.
+// The ?v= on module imports matches index.html, so a release never mixes old and new cached modules.
 // To add an event: add an entry here, a module in js/events/, its data and its i18n file.
 
 const EVENTS = {
     island: { module: null },
-    bonsai: { module: "./events/bonsai.js" },
-    "game-center": { module: "./events/game-center.js" }
+    bonsai: { module: "./events/bonsai.js?v=20261222c" },
+    "game-center": { module: "./events/game-center.js?v=20261222c" }
 };
 const DEFAULT_EVENT = "island";
 

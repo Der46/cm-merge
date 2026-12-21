@@ -1,7 +1,7 @@
 // Game Center (遊戲中心): the Game Frenzy main bar (24 levels) and the Game Zone shop
 // (4 stands × 4 items bought in order with tetris tokens, plus a bonus for buying all 16).
 
-import { loadJson, barPanel, panelShell, mountEvent, makeEl, fill, icon, prizeArt, prizeLabel } from "./reward-kit.js";
+import { loadJson, barPanel, panelShell, mountEvent, makeEl, fill, icon, prizeArt, prizeLabel } from "./reward-kit.js?v=20261222c";
 
 let cache = null;
 

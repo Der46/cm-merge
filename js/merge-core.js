@@ -1083,6 +1083,7 @@ window.MergeCore = {
     t,
     formatNumber,
     showToast,
+    closeLabel: () => getGuide()?.close ?? "",
     setGuideExtra: (provider) => {
         guideExtraProvider = typeof provider === "function" ? provider : null;
         renderGuide();

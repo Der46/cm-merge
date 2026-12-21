@@ -1863,6 +1863,171 @@ body[data-event]:not([data-event="island"]) .calc {
     height: 52px;
 }
 
+/* ---------- Bonsai Base start screen ---------- */
+/* The whole scene fits the first screen: its width follows the phone's width and its height. Text and
+   buttons are sized from the scene itself (cqi), so they keep their place on the artwork. */
+.hub-panel {
+    background: #7a4a2a;
+}
+
+.hub {
+    --hub-rest: 112px; /* header and event tabs above the scene */
+    container-type: inline-size;
+    position: relative;
+    width: min(100%, 600px, max(300px, calc((100svh - var(--hub-rest)) * 390 / 452)));
+    margin: 0 auto;
+    aspect-ratio: 390 / 452;
+    overflow: hidden;
+}
+
+@media (min-width: 600px) {
+    .hub {
+        --hub-rest: 204px;
+    }
+}
+
+.hub-scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hub-spot {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 34%;
+}
+
+.hub-blitz { left: 0.6%; top: 6.5%; }
+.hub-garden { right: 0.6%; top: 6.5%; }
+.hub-center { left: 26%; top: 25%; width: 48%; }
+.hub-daily { left: 1.5%; top: 71%; }
+.hub-gamer { right: 1.5%; top: 71%; }
+
+.hub-art {
+    display: block;
+    flex: 0 0 auto;
+    width: 74%;
+    height: auto;
+}
+
+.hub-center .hub-art {
+    width: 88%;
+}
+
+.hub-blitz .hub-art,
+.hub-daily .hub-art {
+    rotate: -3deg;
+}
+
+.hub-garden .hub-art,
+.hub-gamer .hub-art {
+    rotate: 3deg;
+}
+
+.hub-plate {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 100%;
+    margin-top: -1.5cqi;
+    padding: 0.8cqi 2cqi;
+    border: 1.5px solid #8b9bf0;
+    border-radius: 2.4cqi;
+    color: #fff;
+    background: linear-gradient(180deg, #4656c4, #2b3790);
+    box-shadow: 0 0.8cqi 0 #1b2465, 0 1.8cqi 2.5cqi rgba(30, 40, 10, 0.35);
+    font-size: clamp(11.5px, 3.3cqi, 18px);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 1px 1px #141b52;
+}
+
+/* Only the two that open something carry the green strip */
+button.hub-open,
+button.hub-open:hover,
+button.hub-open:active {
+    min-height: 0;
+    padding: 0;
+    border-radius: 4cqi;
+    color: inherit;
+    background: none;
+    box-shadow: none;
+    transform: none;
+    white-space: normal;
+}
+
+.hub-open .hub-plate {
+    padding-top: 1cqi;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.hub-action {
+    margin: 0 0 0.8cqi;
+    padding: 0.5cqi 1.5cqi;
+    border: 1px solid #1d6a20;
+    border-radius: 2cqi;
+    background: linear-gradient(180deg, #58c93f, #2f962b);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    font-size: clamp(11px, 3cqi, 16px);
+}
+
+.hub-open .hub-art {
+    transition: transform 0.12s ease;
+}
+
+.hub-open:active .hub-art {
+    transform: translateY(1cqi) scale(0.98);
+}
+
+.hub-open:active .hub-plate {
+    transform: translateY(0.8cqi);
+    box-shadow: 0 0 0 #1b2465;
+}
+
+@media (hover: hover) {
+    .hub-open:hover .hub-art {
+        transform: translateY(-0.8cqi);
+    }
+}
+
+button.hub-open:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 1px;
+    box-shadow: 0 0 0 7px var(--sea-night);
+}
+
+/* ---------- Reward sheet ---------- */
+.sheet-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 60px 12px 14px;
+}
+
+.reward-sheet .sheet-head h2 {
+    padding-right: 0;
+    font-size: 20px;
+    text-wrap: balance;
+}
+
+.sheet-head .guide-sub {
+    line-height: 1.4;
+}
+
+.reward-sheet .guide-body {
+    padding-inline: 10px;
+}
+
+.reward-sheet .split-note {
+    margin: 0;
+}
+
 /* Game Zone shop: stands of items bought in order */
 .shop-grid {
     display: grid;
