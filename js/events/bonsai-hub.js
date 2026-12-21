@@ -1,7 +1,7 @@
 // Bonsai Base start screen, drawn after the in-game one: a tatami room with a game console and four cartridges.
 // Bonsai Blitz and the console (fish bar) open a reward sheet; the rest are pictures only.
 
-import { coin, gamepad, cartridge, consoleArt, picture, opener, hubFrame, DAILY, GAMER } from "./hub-kit.js?v=20261222e";
+import { coin, gamepad, cartridge, consoleArt, picture, opener, hubFrame, DAILY, GAMER } from "./hub-kit.js?v=20261222f";
 
 const petal = (x, y, turn) =>
     `<path d="M0 0c4-5 10-4 12 0-3 4-9 5-12 0z" transform="translate(${x} ${y}) rotate(${turn})" fill="#e58fa6"/>`;

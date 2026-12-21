@@ -48,7 +48,7 @@
         "hubHaven": "合併樂園",
         "hubTasks": "查看任務",
         "pass": {
-            "desc": "一週的攻擊、偷襲任務與限時活動。時間為台灣時間（UTC+8）。",
+            "desc": "一週的攻擊、偷襲任務與限時活動，時間依下方時區顯示。",
             "today": "今天",
             "attack": "攻擊",
             "raid": "偷襲",
@@ -61,7 +61,14 @@
                 "twinFlames": "雙生火焰",
                 "rapids": "激流狂潮",
                 "trio": "閃亮三重奏"
-            }
+            },
+            "zone": "時區",
+            "device": "你的裝置",
+            "others": "其他時區",
+            "summer": "夏令時間",
+            "winter": "冬令時間",
+            "change": "這週會切換夏令／冬令時間，切換前後的任務時間已分別換算。",
+            "none": "沒有更新"
         }
     },
     "en": {
@@ -113,7 +120,7 @@
         "hubHaven": "Merge Haven",
         "hubTasks": "View missions",
         "pass": {
-            "desc": "The week's attack and raid missions and timed events. Times are Taiwan time (UTC+8).",
+            "desc": "The week's attack and raid missions and timed events, shown in the time zone below.",
             "today": "Today",
             "attack": "Attack",
             "raid": "Raid",
@@ -126,7 +133,14 @@
                 "twinFlames": "Twin Flames",
                 "rapids": "Raging Rapids",
                 "trio": "Shining Trio"
-            }
+            },
+            "zone": "Time zone",
+            "device": "Your device",
+            "others": "Other time zones",
+            "summer": "Summer time",
+            "winter": "Winter time",
+            "change": "Clocks change this week. Mission times before and after the change are already adjusted.",
+            "none": "No updates"
         }
     },
     "vi": {
@@ -178,7 +192,7 @@
         "hubHaven": "Thiên đường hợp nhất",
         "hubTasks": "Xem nhiệm vụ",
         "pass": {
-            "desc": "Nhiệm vụ tấn công, đột kích và sự kiện giới hạn trong tuần. Giờ Đài Loan (UTC+8).",
+            "desc": "Nhiệm vụ tấn công, đột kích và sự kiện giới hạn trong tuần, hiển thị theo múi giờ bên dưới.",
             "today": "Hôm nay",
             "attack": "Tấn công",
             "raid": "Đột kích",
@@ -191,7 +205,14 @@
                 "twinFlames": "Song hỏa",
                 "rapids": "Dòng nước cuồng nộ",
                 "trio": "Bộ ba lấp lánh"
-            }
+            },
+            "zone": "Múi giờ",
+            "device": "Thiết bị của bạn",
+            "others": "Múi giờ khác",
+            "summer": "Giờ mùa hè",
+            "winter": "Giờ mùa đông",
+            "change": "Tuần này có đổi giờ mùa hè/mùa đông. Giờ nhiệm vụ trước và sau khi đổi đã được điều chỉnh.",
+            "none": "Không có cập nhật"
         }
     },
     "ja": {
@@ -243,7 +264,7 @@
         "hubHaven": "マージヘブン",
         "hubTasks": "任務を見る",
         "pass": {
-            "desc": "1週間の攻撃・襲撃任務と期間限定イベント。時刻は台湾時間（UTC+8）です。",
+            "desc": "1週間の攻撃・襲撃任務と期間限定イベント。時刻は下のタイムゾーンで表示します。",
             "today": "今日",
             "attack": "攻撃",
             "raid": "襲撃",
@@ -256,7 +277,14 @@
                 "twinFlames": "ツインフレイム",
                 "rapids": "激流ラッシュ",
                 "trio": "きらめきトリオ"
-            }
+            },
+            "zone": "タイムゾーン",
+            "device": "お使いの端末",
+            "others": "その他のタイムゾーン",
+            "summer": "夏時間",
+            "winter": "冬時間",
+            "change": "今週は夏時間／冬時間が切り替わります。切り替え前後の時刻はそれぞれ換算済みです。",
+            "none": "更新なし"
         }
     },
     "ko": {
@@ -308,7 +336,7 @@
         "hubHaven": "합치기 천국",
         "hubTasks": "임무 보기",
         "pass": {
-            "desc": "한 주의 공격·습격 임무와 기간 한정 이벤트. 시간은 대만 시간(UTC+8)입니다.",
+            "desc": "한 주의 공격·습격 임무와 기간 한정 이벤트. 아래 시간대로 표시됩니다.",
             "today": "오늘",
             "attack": "공격",
             "raid": "습격",
@@ -321,7 +349,14 @@
                 "twinFlames": "쌍둥이 불꽃",
                 "rapids": "격류 러시",
                 "trio": "반짝이는 트리오"
-            }
+            },
+            "zone": "시간대",
+            "device": "내 기기",
+            "others": "다른 시간대",
+            "summer": "서머타임",
+            "winter": "겨울 시간",
+            "change": "이번 주에 서머타임이 바뀝니다. 변경 전후의 임무 시간은 각각 환산되어 있습니다.",
+            "none": "갱신 없음"
         }
     },
     "th": {
@@ -373,7 +408,7 @@
         "hubHaven": "สวรรค์แห่งการรวม",
         "hubTasks": "ดูภารกิจ",
         "pass": {
-            "desc": "ภารกิจโจมตี ปล้น และกิจกรรมจำกัดเวลาตลอดสัปดาห์ เวลาไต้หวัน (UTC+8)",
+            "desc": "ภารกิจโจมตี ปล้น และกิจกรรมจำกัดเวลาตลอดสัปดาห์ แสดงตามเขตเวลาด้านล่าง",
             "today": "วันนี้",
             "attack": "โจมตี",
             "raid": "ปล้น",
@@ -386,7 +421,14 @@
                 "twinFlames": "เปลวไฟคู่",
                 "rapids": "กระแสน้ำเชี่ยว",
                 "trio": "สามประกาย"
-            }
+            },
+            "zone": "เขตเวลา",
+            "device": "อุปกรณ์ของคุณ",
+            "others": "เขตเวลาอื่น",
+            "summer": "เวลาฤดูร้อน",
+            "winter": "เวลาฤดูหนาว",
+            "change": "สัปดาห์นี้มีการปรับเวลาฤดูร้อน/ฤดูหนาว เวลาภารกิจก่อนและหลังปรับคำนวณให้แล้ว",
+            "none": "ไม่มีอัปเดต"
         }
     },
     "id": {
@@ -438,7 +480,7 @@
         "hubHaven": "Surga Merge",
         "hubTasks": "Lihat misi",
         "pass": {
-            "desc": "Misi serangan, penyerbuan, dan acara terbatas selama seminggu. Waktu Taiwan (UTC+8).",
+            "desc": "Misi serangan, penyerbuan, dan acara terbatas selama seminggu, sesuai zona waktu di bawah.",
             "today": "Hari ini",
             "attack": "Serangan",
             "raid": "Penyerbuan",
@@ -451,7 +493,14 @@
                 "twinFlames": "Api Kembar",
                 "rapids": "Arus Deras",
                 "trio": "Trio Berkilau"
-            }
+            },
+            "zone": "Zona waktu",
+            "device": "Perangkat Anda",
+            "others": "Zona waktu lain",
+            "summer": "Waktu musim panas",
+            "winter": "Waktu musim dingin",
+            "change": "Minggu ini waktu musim panas/dingin berganti. Waktu misi sebelum dan sesudahnya sudah disesuaikan.",
+            "none": "Tidak ada pembaruan"
         }
     },
     "es": {
@@ -503,7 +552,7 @@
         "hubHaven": "Paraíso de fusión",
         "hubTasks": "Ver misiones",
         "pass": {
-            "desc": "Misiones de ataque y asalto y eventos limitados de la semana. Hora de Taiwán (UTC+8).",
+            "desc": "Misiones de ataque y asalto y eventos limitados de la semana, en la zona horaria de abajo.",
             "today": "Hoy",
             "attack": "Ataque",
             "raid": "Asalto",
@@ -516,7 +565,14 @@
                 "twinFlames": "Llamas gemelas",
                 "rapids": "Rápidos furiosos",
                 "trio": "Trío brillante"
-            }
+            },
+            "zone": "Zona horaria",
+            "device": "Tu dispositivo",
+            "others": "Otras zonas horarias",
+            "summer": "Horario de verano",
+            "winter": "Horario de invierno",
+            "change": "Esta semana cambia la hora. Los horarios de antes y después del cambio ya están ajustados.",
+            "none": "Sin novedades"
         }
     },
     "pt": {
@@ -568,7 +624,7 @@
         "hubHaven": "Paraíso da fusão",
         "hubTasks": "Ver missões",
         "pass": {
-            "desc": "Missões de ataque e assalto e eventos limitados da semana. Horário de Taiwan (UTC+8).",
+            "desc": "Missões de ataque e assalto e eventos limitados da semana, no fuso horário abaixo.",
             "today": "Hoje",
             "attack": "Ataque",
             "raid": "Assalto",
@@ -581,7 +637,14 @@
                 "twinFlames": "Chamas gêmeas",
                 "rapids": "Corredeira furiosa",
                 "trio": "Trio brilhante"
-            }
+            },
+            "zone": "Fuso horário",
+            "device": "Seu dispositivo",
+            "others": "Outros fusos horários",
+            "summer": "Horário de verão",
+            "winter": "Horário de inverno",
+            "change": "O relógio muda nesta semana. Os horários antes e depois da mudança já estão ajustados.",
+            "none": "Sem atualizações"
         }
     }
 }

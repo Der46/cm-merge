@@ -2,10 +2,10 @@
 // (bottom left) the token shop (4 stands × 4 items bought in order, plus a bonus for buying all 16) and
 // Gamer Madness (bottom right) the main bar (24 levels); the rest are pictures only.
 
-import { loadJson, milestoneList, mountEvent, makeEl, fill, icon, prizeArt, prizeLabel } from "./reward-kit.js?v=20261222e";
-import { rewardSheet, openSheet, hubPanel } from "./hub-kit.js?v=20261222e";
-import { gameCenterHub } from "./game-center-hub.js?v=20261222e";
-import { passWeek } from "./daily-pass.js?v=20261222e";
+import { loadJson, milestoneList, mountEvent, makeEl, fill, icon, prizeArt, prizeLabel } from "./reward-kit.js?v=20261222f";
+import { rewardSheet, openSheet, hubPanel } from "./hub-kit.js?v=20261222f";
+import { gameCenterHub } from "./game-center-hub.js?v=20261222f";
+import { dailyPass } from "./daily-pass.js?v=20261222f";
 
 let cache = null;
 
@@ -63,13 +63,17 @@ export async function mount(slot, core) {
 
         const hub = gameCenterHub({
             strings,
-            openDaily: () => openSheet(sheet, {
-                currency: "dailyPass",
-                title: strings.hubDaily,
-                desc: strings.pass.desc,
-                closeLabel: core.closeLabel(),
-                content: [passWeek(data.dailyPass, strings.pass, core.getLang())]
-            }),
+            openDaily: () => {
+                const { tools, content } = dailyPass(data.dailyPass, strings.pass, core.getLang());
+                openSheet(sheet, {
+                    currency: "dailyPass",
+                    title: strings.hubDaily,
+                    desc: strings.pass.desc,
+                    closeLabel: core.closeLabel(),
+                    tools: [tools],
+                    content: [content]
+                });
+            },
             openShop: show("shop", "tetris", () => shopList(data.shop, strings, core)),
             openFrenzy: show("bar", "slotMachine", () => milestoneList({ milestones: data.frenzy.milestones, strings, core }))
         });

@@ -3,7 +3,7 @@
 // All artwork is static markup (no user data goes into it). Labels are HTML, so they translate and wrap.
 // Places: "tl", "tr", "center", "bl", "br".
 
-import { makeEl, icon } from "./reward-kit.js?v=20261222e";
+import { makeEl, icon } from "./reward-kit.js?v=20261222f";
 
 export const svg = (viewBox, className, body) =>
     `<svg class="${className}" viewBox="${viewBox}" aria-hidden="true" focusable="false">${body}</svg>`;
@@ -151,7 +151,8 @@ export const rewardSheet = () => {
     return sheet;
 };
 
-export const openSheet = (sheet, { currency, title, desc, closeLabel, content }) => {
+// tools stay in place between the heading and the scrolling content
+export const openSheet = (sheet, { currency, title, desc, closeLabel, tools = [], content }) => {
     if (sheet.open) return;
 
     const head = makeEl("div", "guide-head sheet-head");
@@ -168,7 +169,7 @@ export const openSheet = (sheet, { currency, title, desc, closeLabel, content })
 
     const body = makeEl("div", "guide-body");
     body.append(...content);
-    sheet.replaceChildren(head, body);
+    sheet.replaceChildren(head, ...tools, body);
     sheet.showModal();
     body.scrollTop = 0;
     body.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
