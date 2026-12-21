@@ -1,7 +1,10 @@
-// Game Center (遊戲中心): the Game Frenzy main bar (24 levels) and the Game Zone shop
-// (4 stands × 4 items bought in order with tetris tokens, plus a bonus for buying all 16).
+// Game Center (遊戲中心): the event's start screen. Play Zone (bottom left) opens the token shop (4 stands × 4 items
+// bought in order, plus a bonus for buying all 16) and Gamer Madness (bottom right) the main bar (24 levels);
+// the other cartridges and the console are pictures only.
 
-import { loadJson, barPanel, panelShell, mountEvent, makeEl, fill, icon, prizeArt, prizeLabel } from "./reward-kit.js?v=20261222c";
+import { loadJson, milestoneList, mountEvent, makeEl, fill, icon, prizeArt, prizeLabel } from "./reward-kit.js?v=20261222d";
+import { rewardSheet, openSheet, hubPanel } from "./hub-kit.js?v=20261222d";
+import { gameCenterHub } from "./game-center-hub.js?v=20261222d";
 
 let cache = null;
 
@@ -16,14 +19,7 @@ const load = async () => {
     return cache;
 };
 
-const shopPanel = (shop, strings, core) => {
-    const { panel, body } = panelShell({
-        idBase: "game-center-shop",
-        currency: "tetris",
-        title: strings.shopTitle,
-        desc: strings.shopDesc
-    });
-
+const shopList = (shop, strings, core) => {
     const grid = makeEl("div", "shop-grid");
 
     shop.stands.forEach((items, standIndex) => {
@@ -45,33 +41,32 @@ const shopPanel = (shop, strings, core) => {
         grid.appendChild(stand);
     });
 
-    body.appendChild(grid);
-
     const bonus = makeEl("div", "shop-bonus");
     bonus.append(prizeArt(shop.bonus), makeEl("span", "", `${strings.bonus} ${prizeLabel(shop.bonus, strings, core)}`));
-    body.appendChild(bonus);
 
-    return panel;
+    return [grid, bonus];
 };
 
 export async function mount(slot, core) {
     const { data, text } = await load();
 
-    return mountEvent({
-        slot,
-        core,
-        text,
-        build: (strings) => [
-            barPanel({
-                idBase: "game-center-frenzy",
-                currency: "slotMachine",
-                title: strings.barTitle,
-                desc: strings.barDesc,
-                milestones: data.frenzy.milestones,
-                strings,
-                core
-            }),
-            shopPanel(data.shop, strings, core)
-        ]
-    });
+    const build = (strings) => {
+        const sheet = rewardSheet();
+        const show = (id, currency, list) => () => openSheet(sheet, {
+            currency,
+            title: strings[`${id}Title`],
+            desc: strings[`${id}Desc`],
+            closeLabel: core.closeLabel(),
+            content: list()
+        });
+
+        const hub = gameCenterHub({
+            strings,
+            openShop: show("shop", "tetris", () => shopList(data.shop, strings, core)),
+            openFrenzy: show("bar", "slotMachine", () => milestoneList({ milestones: data.frenzy.milestones, strings, core }))
+        });
+        return [hubPanel(core.t("eventGameCenter"), hub), sheet];
+    };
+
+    return mountEvent({ slot, core, text, build });
 }

@@ -1,8 +1,9 @@
 // Bonsai Base (盆栽基地): the event's start screen. Bonsai Blitz (top left) and the console in the middle
 // (Merge Mates fish bar) open their reward lists in a sheet; the other cartridges are pictures only.
 
-import { loadJson, milestoneList, mountEvent, makeEl } from "./reward-kit.js?v=20261222c";
-import { hubScene, rewardSheet, openSheet } from "./bonsai-hub.js?v=20261222c";
+import { loadJson, milestoneList, mountEvent } from "./reward-kit.js?v=20261222d";
+import { rewardSheet, openSheet, hubPanel } from "./hub-kit.js?v=20261222d";
+import { bonsaiHub } from "./bonsai-hub.js?v=20261222d";
 
 let cache = null;
 
@@ -30,15 +31,12 @@ export async function mount(slot, core) {
             content: milestoneList({ milestones: data[id].milestones, strings, core, isShared })
         });
 
-        const panel = makeEl("section", "panel hub-panel");
-        panel.setAttribute("aria-label", core.t("eventBonsai"));
-        panel.appendChild(hubScene({
+        const hub = bonsaiHub({
             strings,
             openBlitz: show("blitz", "lotus", false),
             openFish: show("fish", "fish", true)
-        }));
-
-        return [panel, sheet];
+        });
+        return [hubPanel(core.t("eventBonsai"), hub), sheet];
     };
 
     return mountEvent({ slot, core, text, build });

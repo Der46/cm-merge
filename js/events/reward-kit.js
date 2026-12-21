@@ -184,24 +184,6 @@ export const prizeLabel = (prize, strings, core) => {
     return label;
 };
 
-export const panelShell = ({ idBase, currency, title, desc }) => {
-    const panel = makeEl("section", "panel event-panel");
-    panel.setAttribute("aria-labelledby", `${idBase}-title`);
-
-    const head = makeEl("div", "panel-head event-head");
-    head.appendChild(icon(currency, "event-currency"));
-    const headText = makeEl("div");
-    const heading = makeEl("h2", "panel-title", title);
-    heading.id = `${idBase}-title`;
-    headText.append(heading, makeEl("p", "panel-desc", desc));
-    head.appendChild(headText);
-    panel.appendChild(head);
-
-    const body = makeEl("div", "panel-body");
-    panel.appendChild(body);
-    return { panel, body };
-};
-
 // The levels of a milestone bar: per-level cost, prize art and running total; the last level is the grand prize.
 // isShared: two partners fill the bar together, so each one's half of the total is shown above the levels
 export const milestoneList = ({ milestones, strings, core, isShared = false }) => {
@@ -234,12 +216,6 @@ export const milestoneList = ({ milestones, strings, core, isShared = false }) =
         half: core.formatNumber(Math.ceil(total / 2))
     }));
     return [note, grid];
-};
-
-export const barPanel = ({ idBase, currency, title, desc, milestones, strings, core }) => {
-    const { panel, body } = panelShell({ idBase, currency, title, desc });
-    body.append(...milestoneList({ milestones, strings, core }));
-    return panel;
 };
 
 // Mount helper shared by events: renders on load and on language change, adds the event's guide sections

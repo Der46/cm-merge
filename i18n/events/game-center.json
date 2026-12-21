@@ -41,12 +41,16 @@
                     "16 項全部換完，再得 **雷神代幣 ×12**"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "查看獎勵",
+        "hubDaily": "每日通行證",
+        "hubGamer": "玩家通行證",
+        "hubHaven": "合併樂園"
     },
     "en": {
-        "barTitle": "Game Frenzy",
+        "barTitle": "Gamer Madness",
         "barDesc": "Spin the Game Center slot to earn points. 24 levels.",
-        "shopTitle": "Game Zone shop",
+        "shopTitle": "Play Zone",
         "shopDesc": "Trade tetris tokens for rewards. Each stand has 4 items, bought in order.",
         "stand": "Stand {n}",
         "bonus": "Buy all 16 items to also get",
@@ -70,22 +74,26 @@
         },
         "guide": [
             {
-                "title": "Game Frenzy",
+                "title": "Gamer Madness",
                 "points": [
                     "Spin the Game Center slot to earn points, **24** levels",
                     "The grand prize is **70,000 spins**",
-                    "The bar gives lots of **tetris tokens** to spend in the Game Zone shop"
+                    "The bar gives lots of **tetris tokens** to spend in the Play Zone"
                 ]
             },
             {
-                "title": "Game Zone shop",
+                "title": "Play Zone",
                 "points": [
                     "Trade **tetris tokens**: 4 stands with 4 items each",
                     "Each stand's items are bought **in order**",
                     "Buy all 16 to also get **Thor token ×12**"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "View rewards",
+        "hubDaily": "Daily Pass",
+        "hubGamer": "Gamer's Pass",
+        "hubHaven": "Merge Haven"
     },
     "vi": {
         "barTitle": "Cuồng nhiệt trò chơi",
@@ -129,7 +137,11 @@
                     "Đổi đủ 16 món nhận thêm **Token Thor ×12**"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "Xem thưởng",
+        "hubDaily": "Vé hằng ngày",
+        "hubGamer": "Vé game thủ",
+        "hubHaven": "Thiên đường hợp nhất"
     },
     "ja": {
         "barTitle": "ゲームフィーバー",
@@ -173,7 +185,11 @@
                     "16品すべて交換で **トールトークン ×12** も獲得"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "報酬を見る",
+        "hubDaily": "デイリーパス",
+        "hubGamer": "ゲーマーパス",
+        "hubHaven": "マージヘブン"
     },
     "ko": {
         "barTitle": "게임 피버",
@@ -217,7 +233,11 @@
                     "16개 모두 교환하면 **토르 토큰 ×12** 추가 획득"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "보상 보기",
+        "hubDaily": "데일리 패스",
+        "hubGamer": "게이머 패스",
+        "hubHaven": "합치기 천국"
     },
     "th": {
         "barTitle": "เกมฟีเวอร์",
@@ -261,7 +281,11 @@
                     "แลกครบ 16 ชิ้นได้ **โทเคนธอร์ ×12** เพิ่ม"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "ดูรางวัล",
+        "hubDaily": "พาสรายวัน",
+        "hubGamer": "พาสเกมเมอร์",
+        "hubHaven": "สวรรค์แห่งการรวม"
     },
     "id": {
         "barTitle": "Demam Game",
@@ -305,7 +329,11 @@
                     "Tukar semua 16 item untuk tambahan **Token Thor ×12**"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "Lihat hadiah",
+        "hubDaily": "Pass Harian",
+        "hubGamer": "Pass Gamer",
+        "hubHaven": "Surga Merge"
     },
     "es": {
         "barTitle": "Locura por los Juegos",
@@ -349,7 +377,11 @@
                     "Canjea los 16 y recibe además **Ficha de Thor ×12**"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "Ver premios",
+        "hubDaily": "Pase diario",
+        "hubGamer": "Pase de jugador",
+        "hubHaven": "Paraíso de fusión"
     },
     "pt": {
         "barTitle": "Loucura dos Jogos",
@@ -393,6 +425,10 @@
                     "Troque os 16 e ganhe também **Ficha de Thor ×12**"
                 ]
             }
-        ]
+        ],
+        "hubOpen": "Ver prêmios",
+        "hubDaily": "Passe diário",
+        "hubGamer": "Passe gamer",
+        "hubHaven": "Paraíso da fusão"
     }
 }

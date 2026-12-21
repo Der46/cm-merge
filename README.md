@@ -29,7 +29,7 @@
 | --- | --- | --- |
 | 合併島嶼 | `#island`（預設） | 無，只有合併計算器 |
 | 盆栽基地 | `#bonsai` | 仿遊戲主畫面的 SVG 場景：點左上的盆栽閃擊賽（24 關）或中間主機的魚兒進度條（16 關）打開獎勵一覽，其他卡匣只是圖案：每關獎勵（SVG 繪製）、需求與累計數量；魚兒進度條上方另寫出兩人對半後每人需要的總分 |
-| 遊戲中心 | `#game-center` | 遊戲狂熱（24 關）獎勵一覽，以及遊戲區兌換（4 個兌換台 × 4 項，用方塊代幣依序兌換） |
+| 遊戲中心 | `#game-center` | 仿遊戲主畫面的 SVG 場景：點左下的遊戲區兌換（4 個兌換台 × 4 項，用方塊代幣依序兌換）或右下的遊戲狂熱（24 關）打開獎勵一覽，其他只是圖案 |
 
 ## 計算方式
 
@@ -66,7 +66,8 @@ python -m http.server 8000
 | `mark.webp`、`team-*.webp` | 大佬群 logo 與四個隊伍截圖 |
 | `js/events/reward-kit.js` | 各活動共用：獎勵圖示（SVG）、獎勵名稱、關卡格子 |
 | `js/events/bonsai.js` | 盆栽基地的獎勵一覽 |
-| `js/events/bonsai-hub.js` | 盆栽基地主畫面的 SVG 場景與獎勵視窗 |
+| `js/events/bonsai-hub.js`、`js/events/game-center-hub.js` | 兩個活動主畫面的 SVG 場景 |
+| `js/events/hub-kit.js` | 主畫面共用的卡匣、主機、按鈕與獎勵視窗 |
 | `js/events/game-center.js` | 遊戲中心的獎勵一覽與兌換台 |
 | `data/events/bonsai.json` | 盆栽基地各關卡需求與獎勵（每關的需求，不是累計） |
 | `i18n/core.json` | 共用文字（9 種語言） |

@@ -1728,12 +1728,6 @@ body[data-event]:not([data-event="island"]) .calc {
     text-wrap: balance;
 }
 
-.event-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
 .event-currency {
     flex: 0 0 auto;
     width: 46px;
@@ -1863,7 +1857,7 @@ body[data-event]:not([data-event="island"]) .calc {
     height: 52px;
 }
 
-/* ---------- Bonsai Base start screen ---------- */
+/* ---------- Event start screens (Bonsai Base, Game Center) ---------- */
 /* The whole scene fits the first screen: its width follows the phone's width and its height. Text and
    buttons are sized from the scene itself (cqi), so they keep their place on the artwork. */
 .hub-panel {
@@ -1901,11 +1895,18 @@ body[data-event]:not([data-event="island"]) .calc {
     width: 34%;
 }
 
-.hub-blitz { left: 0.6%; top: 6.5%; }
-.hub-garden { right: 0.6%; top: 6.5%; }
+.hub-tl { left: 0.6%; top: 6.5%; }
+.hub-tr { right: 0.6%; top: 6.5%; }
 .hub-center { left: 26%; top: 25%; width: 48%; }
-.hub-daily { left: 1.5%; top: 71%; }
-.hub-gamer { right: 1.5%; top: 71%; }
+.hub-bl { left: 1.5%; top: 71%; }
+.hub-br { right: 1.5%; top: 71%; }
+
+/* Here the bottom two open something, so their taller name plates need room */
+.hub-game-center .hub-tl,
+.hub-game-center .hub-tr { top: 9%; }
+.hub-game-center .hub-center { top: 15%; }
+.hub-game-center .hub-bl,
+.hub-game-center .hub-br { top: 66%; }
 
 .hub-art {
     display: block;
@@ -1918,13 +1919,13 @@ body[data-event]:not([data-event="island"]) .calc {
     width: 88%;
 }
 
-.hub-blitz .hub-art,
-.hub-daily .hub-art {
+.hub-tl .hub-art,
+.hub-bl .hub-art {
     rotate: -3deg;
 }
 
-.hub-garden .hub-art,
-.hub-gamer .hub-art {
+.hub-tr .hub-art,
+.hub-br .hub-art {
     rotate: 3deg;
 }
 
