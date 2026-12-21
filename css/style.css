@@ -18,7 +18,6 @@
     --line-strong: rgba(11, 59, 71, 0.2);
     --shadow: 0 1px 0 rgba(11, 59, 71, 0.05), 0 12px 28px -14px rgba(8, 63, 74, 0.35);
     --radius-xl: 22px;
-    --board-gap: 6px;
 
     --font-display: "Huninn", "Fredoka", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     --font-num: "Fredoka", "Huninn", ui-rounded, system-ui, sans-serif;
@@ -63,17 +62,20 @@ body.is-dragging {
 }
 
 .app {
-    width: min(100% - 16px, 760px);
+    width: min(100% - 8px, 760px);
     margin: 0 auto;
-    padding: 12px 0 calc(28px + env(safe-area-inset-bottom));
+    padding: 4px 0 calc(18px + env(safe-area-inset-bottom));
 }
 
-/* ---------- Hero: deep lagoon with a wave edge ---------- */
+/* ---------- Hero: one compact row on phones, roomier with the wave edge from 600px ---------- */
 .hero {
     position: relative;
-    overflow: hidden;
-    padding: 22px 22px 40px;
-    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 4px 8px 4px 12px;
+    border-radius: 16px;
     color: #fff;
     background:
         radial-gradient(120% 90% at 100% 0%, rgba(255, 200, 61, 0.22), transparent 55%),
@@ -81,67 +83,40 @@ body.is-dragging {
     box-shadow: var(--shadow);
 }
 
-.hero-bolt {
-    position: absolute;
-    right: 16px;
-    top: 52px;
-    width: 76px;
-    height: 76px;
-    color: var(--bolt);
-    opacity: 0.9;
-    transform: rotate(8deg);
-    filter: drop-shadow(0 6px 14px rgba(255, 200, 61, 0.35));
-    pointer-events: none;
+.hero-text {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
-.hero-wave {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    width: 100%;
-    height: 26px;
-    color: var(--foam);
-    pointer-events: none;
-}
-
+.hero-bolt,
+.hero-wave,
 .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: var(--bolt);
-    color: var(--ink);
-    font-weight: 800;
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 0 var(--bolt-deep);
+    display: none;
 }
 
 h1 {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(30px, 8vw, 46px);
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    text-shadow: 0 2px 0 rgba(8, 63, 74, 0.5);
+    font-size: clamp(15px, 4.6vw, 20px);
+    line-height: 1.15;
+    text-wrap: balance;
+    text-shadow: 0 1px 0 rgba(8, 63, 74, 0.5);
 }
 
-.hero-title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 12px;
-    padding-right: 92px;
+/* Longer scripts wrap to two lines; a slightly smaller size keeps the row height unchanged */
+html:not(:lang(zh)) h1 {
+    font-size: clamp(14px, 4.1vw, 17px);
 }
 
 .hero-credit {
+    position: relative;
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 12px 4px 9px;
+    gap: 5px;
+    min-height: 0;
+    padding: 4px 9px 4px 6px;
     border-radius: 9px;
     color: #ffe9a8;
     background: linear-gradient(180deg, #0b5260, #052a32);
@@ -150,13 +125,10 @@ h1 {
         inset 0 0 0 2px #052a32,
         inset 0 0 0 3px rgba(255, 200, 61, 0.5),
         0 2px 0 rgba(4, 38, 46, 0.85);
-    font-size: 12.5px;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: 0.06em;
     white-space: nowrap;
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
-    position: relative;
-    min-height: 0;
     pointer-events: auto;
 }
 
@@ -173,29 +145,30 @@ h1 {
 .crew-link::after {
     content: "";
     position: absolute;
-    inset: -9px -4px;
+    inset: -10px -4px;
 }
 
 .hero-credit-crown {
     flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     color: var(--bolt);
     filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
 }
 
-/* Compact title bar: fixed (outside the page flow), slides in once the hero has scrolled away */
+/* Compact title bar: fixed (outside the page flow), shown only once the calculator has scrolled away.
+   While the calculator is on screen its own sticky summary has the top edge, so bars never stack. */
 .topbar {
     position: fixed;
     top: 0;
     left: 50%;
     z-index: 30;
-    width: min(100% - 16px, 760px);
+    width: min(100% - 8px, 760px);
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 16px 11px;
-    border-radius: 0 0 18px 18px;
+    gap: 8px;
+    padding: 5px 8px 6px 12px;
+    border-radius: 0 0 16px 16px;
     color: #fff;
     background:
         radial-gradient(120% 140% at 100% 0%, rgba(255, 200, 61, 0.22), transparent 55%),
@@ -207,34 +180,55 @@ h1 {
     pointer-events: none;
 }
 
-.topbar.is-visible {
+.past-calc .topbar {
     transform: translate(-50%, 0);
     visibility: visible;
     transition: transform 0.22s ease, visibility 0s;
 }
 
 .topbar-title {
+    flex: 1 1 auto;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     font-family: var(--font-display);
-    font-size: 22px;
+    font-size: 16px;
     line-height: 1.2;
-    text-shadow: 0 2px 0 rgba(8, 63, 74, 0.5);
 }
 
-.topbar .hero-credit {
+/* Still-missing amount; tapping it returns to the board */
+.topbar-missing {
     flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 40px;
+    padding: 4px 11px 4px 6px;
+    color: var(--ink);
+    background: var(--bolt);
+    box-shadow: 0 2px 0 var(--bolt-deep);
+    font-family: var(--font-num);
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    pointer-events: auto;
 }
 
-.topbar-bolt {
-    flex: 0 0 auto;
-    width: 30px;
-    height: 30px;
-    margin-left: auto;
-    color: var(--bolt);
-    filter: drop-shadow(0 3px 8px rgba(255, 200, 61, 0.35));
+.topbar-missing:hover {
+    background: #ffd25e;
+}
+
+.topbar-missing.done {
+    color: #fff;
+    background: var(--leaf);
+    box-shadow: 0 2px 0 #12643a;
+}
+
+.topbar-missing svg {
+    width: 18px;
+    height: 18px;
+    color: #fff3c9;
 }
 
 /* ---------- Title-bar language picker ---------- */
@@ -250,20 +244,6 @@ h1 {
     border: 0;
 }
 
-.hero-top {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.hero-top .hero-badge {
-    margin-bottom: 0;
-}
-
 .hero-lang {
     position: relative;
     flex: 0 0 auto;
@@ -273,24 +253,27 @@ h1 {
 
 .hero-lang-icon {
     position: absolute;
-    left: 10px;
-    width: 16px;
-    height: 16px;
+    left: 9px;
+    width: 18px;
+    height: 18px;
     color: #dff5f1;
     pointer-events: none;
 }
 
+/* 16px text everywhere in form controls: iOS zooms the page into anything smaller on focus */
 .hero-lang select {
+    field-sizing: content;
     width: auto;
-    max-width: 170px;
-    height: 36px;
-    padding: 6px 10px 6px 32px;
+    max-width: 128px;
+    height: 40px;
+    padding: 0 10px 0 32px;
+    appearance: none;
     border-radius: 999px;
     color: #fff;
     background: rgba(255, 255, 255, 0.14);
     border: 1.5px solid rgba(255, 255, 255, 0.4);
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -308,32 +291,92 @@ h1 {
     background: #fff;
 }
 
-/* ---------- Target picker inside the live calculation panel ---------- */
-.result-controls {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    margin-bottom: 12px;
+/* Narrow phones: globe only, so the title keeps its room */
+@media (max-width: 385px) {
+    .hero-lang select {
+        width: 40px;
+        padding: 0;
+        color: transparent;
+    }
+
+    .hero-lang-icon {
+        left: 11px;
+    }
 }
 
-.result-controls .field {
-    flex: 1 1 auto;
-    min-width: 0;
+@media (min-width: 600px) {
+    .app {
+        width: min(100% - 16px, 760px);
+        padding-top: 12px;
+    }
+
+    .hero {
+        gap: 14px;
+        padding: 16px 18px 32px;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+    }
+
+    .hero-bolt,
+    .hero-wave {
+        display: block;
+    }
+
+    .hero-bolt {
+        flex: 0 0 auto;
+        width: 48px;
+        height: 48px;
+        color: var(--bolt);
+        transform: rotate(8deg);
+        filter: drop-shadow(0 6px 14px rgba(255, 200, 61, 0.35));
+    }
+
+    .hero-wave {
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 20px;
+        color: var(--foam);
+        pointer-events: none;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        margin-bottom: 6px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--bolt);
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 12px;
+        box-shadow: 0 2px 0 var(--bolt-deep);
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    html:not(:lang(zh)) h1 {
+        font-size: clamp(18px, 2.9vw, 24px);
+    }
+
+    .hero-credit {
+        padding: 5px 12px 5px 9px;
+        font-size: 12.5px;
+    }
+
+    .topbar {
+        width: min(100% - 16px, 760px);
+        padding: 7px 14px 9px;
+    }
+
+    .topbar-title {
+        font-size: 20px;
+    }
 }
 
-.field label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink-soft);
-    margin-bottom: 6px;
-}
-
-.target-inputs {
-    display: flex;
-    gap: 6px;
-}
-
+/* ---------- Form controls and buttons ---------- */
 select,
 .custom-input {
     width: 100%;
@@ -344,16 +387,10 @@ select,
     background: #fff;
     color: var(--ink);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     outline: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.custom-input {
-    width: 84px;
-    flex: 0 0 auto;
-    font-family: var(--font-num);
 }
 
 select:focus-visible,
@@ -361,13 +398,6 @@ select:focus-visible,
     outline: none;
     border-color: var(--sea);
     box-shadow: 0 0 0 4px rgba(15, 139, 141, 0.18);
-}
-
-.button-row {
-    display: flex;
-    gap: 9px;
-    align-items: center;
-    flex-wrap: wrap;
 }
 
 /* Buttons: toy-like with a pressable bottom edge */
@@ -433,8 +463,8 @@ button:where(:not(.cell, .token)):active {
 
 /* ---------- Panels ---------- */
 .panel {
-    margin-top: 12px;
-    border-radius: var(--radius-xl);
+    margin-top: 8px;
+    border-radius: 16px;
     background: var(--card);
     border: 1px solid var(--line);
     box-shadow: var(--shadow);
@@ -443,7 +473,7 @@ button:where(:not(.cell, .token)):active {
 }
 
 .panel-head {
-    padding: 16px 16px 12px;
+    padding: 10px 12px 9px;
     border-bottom: 1px solid var(--line);
 }
 
@@ -454,8 +484,10 @@ button:where(:not(.cell, .token)):active {
     gap: 10px;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 20px;
+    font-size: 17px;
+    line-height: 1.25;
     color: var(--ink);
+    text-wrap: balance;
 }
 
 .panel-title::before {
@@ -468,77 +500,146 @@ button:where(:not(.cell, .token)):active {
 }
 
 .panel-desc {
-    margin: 6px 0 0;
+    margin: 4px 0 0;
     color: var(--ink-soft);
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-wrap: pretty;
 }
 
 .panel-body {
-    padding: 14px 16px 16px;
+    padding: 10px 10px 12px;
 }
 
-.result-panel {
+@media (min-width: 600px) {
+    .panel {
+        margin-top: 12px;
+        border-radius: var(--radius-xl);
+    }
+
+    .panel-head {
+        padding: 16px 16px 12px;
+    }
+
+    .panel-title {
+        font-size: 20px;
+    }
+
+    .panel-desc {
+        margin-top: 6px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .panel-body {
+        padding: 14px 16px 16px;
+    }
+}
+
+/* ---------- Calculator ---------- */
+/* --rest: the height of everything around the board up to the tool row. The board takes what is left of the
+   first screen, so header, missing amount, items, board and tools fit together without scrolling. */
+.calc {
+    --rest: 358px;
+    --pad: 6px;
     position: relative;
-    z-index: 1;
-    margin-top: 12px;
+    margin-top: 5px;
+    /* The sticky summary needs an unclipped panel */
+    overflow: visible;
+    scroll-margin-top: 4px;
+}
+
+.summary {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: var(--pad) var(--pad) 5px;
+    border-radius: 15px 15px 0 0;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
 }
 
 .result-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 5px;
 }
 
 .result-card {
     position: relative;
-    overflow: hidden;
-    padding: 12px 10px;
-    min-height: 80px;
-    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 56px;
+    padding: 4px 7px;
+    border-radius: 11px;
     background: var(--foam);
     border: 1px solid rgba(15, 139, 141, 0.14);
 }
 
 .result-label {
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    margin-bottom: 4px;
     line-height: 1.25;
 }
 
 .result-value {
     font-family: var(--font-num);
-    font-size: clamp(20px, 5.6vw, 28px);
+    font-size: clamp(17px, 4.8vw, 20px);
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1.15;
     font-variant-numeric: tabular-nums;
-    word-break: break-word;
+    overflow-wrap: anywhere;
     color: var(--ink);
 }
 
 .result-note {
-    margin-top: 4px;
+    margin-top: auto;
     color: var(--ink-soft);
     font-size: 11px;
-    line-height: 1.3;
+    line-height: 1.2;
+}
+
+/* The whole target card is the picker: the select covers it and prints its choice on the bottom line */
+.target-card {
+    background: #fff;
+    border: 1.5px solid var(--line-strong);
+}
+
+.target-card select {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    padding: 32px 18px 0 6px;
+    appearance: none;
+    border: 0;
+    border-radius: inherit;
+    color: var(--sea-deep);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%230a5e69' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 6px bottom 8px / 11px 8px;
+    text-overflow: ellipsis;
+    cursor: pointer;
 }
 
 /* The one loud element: how much lightning is still missing */
 .result-card.missing {
     background: var(--bolt);
     border-color: var(--bolt-deep);
-    box-shadow: 0 3px 0 var(--bolt-deep);
+    box-shadow: 0 2px 0 var(--bolt-deep);
 }
 
-.result-card.missing .result-label,
-.result-card.missing .result-note {
+.result-card.missing .result-label {
     color: #5a3c00;
 }
 
-.result-card.missing .result-value {
-    color: var(--ink);
+#missingValue {
+    margin-block: auto;
+    font-size: clamp(24px, 7.6vw, 32px);
+    line-height: 1;
+}
+
+#missingValue.is-long {
+    font-size: clamp(18px, 5.8vw, 26px);
 }
 
 .result-card.done {
@@ -550,21 +651,25 @@ button:where(:not(.cell, .token)):active {
     color: var(--leaf);
 }
 
-.progress-box {
-    margin-top: 10px;
-    padding: 10px 12px 12px;
-    border-radius: 16px;
-    background: #fff;
-    border: 1px solid var(--line);
+.result-card.done #missingValue {
+    font-size: clamp(17px, 4.8vw, 20px);
+    margin-block: 0;
 }
 
-.progress-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
+.result-card.done .result-note {
+    color: #14663a;
     font-weight: 700;
-    margin-bottom: 8px;
+}
+
+.progress-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 14px;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
 
@@ -572,13 +677,14 @@ button:where(:not(.cell, .token)):active {
 .progress-track {
     --progress-fill: linear-gradient(90deg, var(--sea), #3fb6a8 60%, var(--bolt));
     display: block;
-    width: 100%;
-    height: 12px;
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 40px;
+    height: 8px;
     appearance: none;
     border: 0 solid;
     border-radius: 999px;
-    background: var(--foam);
-    box-shadow: inset 0 1px 2px rgba(11, 59, 71, 0.12);
+    background: #d3ebe6;
     overflow: clip;
 }
 
@@ -597,40 +703,56 @@ button:where(:not(.cell, .token)):active {
     border-radius: 999px;
 }
 
-.palette-scroll-note {
-    margin-bottom: 8px;
+/* Only shown for a custom target */
+.custom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.custom-row[hidden] {
+    display: none;
+}
+
+.custom-input {
+    width: 96px;
+    flex: 0 0 auto;
+    font-family: var(--font-num);
+}
+
+/* ---------- Item picker ---------- */
+.palette-hint {
+    margin: 0;
+    padding: 3px 8px 0;
     color: var(--ink-soft);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
-    line-height: 1.45;
+    line-height: 15px;
 }
 
 .palette-wrap {
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 8px 8px 10px;
-    margin: 0 -16px;
-    background: var(--foam);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    touch-action: pan-x;
-    scrollbar-color: rgba(15, 139, 141, 0.4) transparent;
+    padding: 4px var(--pad) 5px;
+    scrollbar-width: none;
 }
 
+/* Two rows, all items visible at once. Above 14 items the grid grows sideways and scrolls;
+   --cols and --visible come from the item count (see layoutPalette in merge-core.js). */
 .palette {
-    display: flex;
-    gap: 8px;
-    min-height: 88px;
-    align-items: center;
-    width: max-content;
-    min-width: 100%;
-    padding: 2px 10px 4px;
+    --gap: 4px;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 6), calc((100% - 6 * var(--gap)) / var(--visible, 6)));
+    gap: var(--gap);
+    justify-content: center;
 }
 
-.palette::after {
-    content: "";
-    flex: 0 0 24px;
-    height: 1px;
+.palette.can-scroll {
+    justify-content: start;
 }
 
 /* ---------- Tokens ---------- */
@@ -652,41 +774,28 @@ button.cell {
 
 .token {
     position: relative;
-    flex: 0 0 auto;
-    width: 78px;
-    height: 98px;
-    border-radius: 20px;
+    width: 100%;
+    height: 40px;
+    border-radius: 11px;
     display: grid;
+    grid-template-columns: 1fr auto auto 1fr;
+    grid-template-rows: 1fr auto;
     place-items: center;
+    column-gap: 2px;
+    overflow: hidden;
     cursor: grab;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
     color: #fff;
-    border: 2px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 4px 0 rgba(8, 63, 74, 0.22), 0 8px 16px -8px rgba(8, 63, 74, 0.4);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 0 rgba(8, 63, 74, 0.22);
     transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
-    isolation: isolate;
     touch-action: none;
 }
 
-.palette .token {
-    width: 60px;
-    height: 74px;
-    border-radius: 16px;
+.palette.can-scroll .token {
     touch-action: pan-x;
-}
-
-.token::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.18);
-    z-index: -1;
-}
-
-.palette .token::before {
-    inset: 6px;
-    border-radius: 11px;
 }
 
 .token:active {
@@ -695,68 +804,51 @@ button.cell {
 }
 
 .token.selected {
-    outline: 4px solid var(--bolt);
-    outline-offset: 2px;
-    transform: translateY(-3px);
+    outline: 3px solid var(--bolt-deep);
+    outline-offset: 0;
+    border-color: #fff;
+    box-shadow: 0 0 0 5px rgba(255, 200, 61, 0.55);
+    z-index: 1;
 }
 
 .token.dragging-source {
     opacity: 0.38;
 }
 
-.token-icon {
-    font-size: 34px;
-    line-height: 1;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
-}
-
-.palette .token-icon {
-    font-size: 25px;
-}
-
 .token-power {
-    position: absolute;
-    left: 8px;
-    top: 7px;
-    padding: 2px 7px;
-    border-radius: 999px;
+    grid-area: 1 / 3;
     font-family: var(--font-num);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
-    color: #fff;
-    background: rgba(8, 40, 48, 0.3);
+    line-height: 1;
+    text-shadow: 0 1px 2px rgba(8, 40, 48, 0.55);
 }
 
-.palette .token-power {
-    left: 6px;
-    top: 5px;
-    padding: 1px 5px;
-    font-size: 9px;
+.token-icon {
+    grid-area: 1 / 2;
+    font-size: 16px;
+    line-height: 1;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
 }
 
 .token-value {
-    position: absolute;
-    left: 7px;
-    right: 7px;
-    bottom: 7px;
-    height: 23px;
-    display: grid;
-    place-items: center;
-    border-radius: 999px;
-    color: #fff;
-    background: rgba(8, 40, 48, 0.32);
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: stretch;
+    min-width: 0;
+    padding: 0 3px;
+    background: rgba(8, 40, 48, 0.5);
     font-family: var(--font-num);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
+    line-height: 17px;
     font-variant-numeric: tabular-nums;
+    text-align: center;
 }
 
-.palette .token-value {
-    left: 5px;
-    right: 5px;
-    bottom: 5px;
-    height: 18px;
-    font-size: 10px;
+/* Six digits and up (custom targets) */
+.token-value.is-long {
+    padding: 0;
+    font-size: 9.5px;
 }
 
 .drag-ghost {
@@ -764,159 +856,261 @@ button.cell {
     z-index: 9999;
     pointer-events: none;
     opacity: 0.94;
-    transform: translate(-50%, -50%) scale(0.95) rotate(-4deg);
-    box-shadow: 0 24px 46px rgba(8, 63, 74, 0.35);
-    touch-action: none;
-}
-
-.board-tools {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin: 12px 0 10px;
-    min-width: 0;
-}
-
-.board-tools .button-row {
-    flex: 0 0 auto;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 8px;
-    min-width: max-content;
-}
-
-.board-tools .button-row button {
-    flex: 0 0 auto;
-    min-height: 38px;
-    padding: 7px 12px;
-    font-size: 13px;
-    border-radius: 11px;
-    white-space: nowrap;
+    transform: translate(-50%, -50%) scale(1.1) rotate(-4deg);
+    box-shadow: 0 16px 30px rgba(8, 63, 74, 0.35);
 }
 
 /* ---------- Board: a sandy island tray ---------- */
 .board-wrap {
-    width: 100%;
-    max-width: min(100%, 640px);
-    margin: 0 auto 16px;
-    padding: clamp(5px, 1.6vw, 10px);
-    overflow: visible;
-    border-radius: 20px;
+    width: calc(100% - 2 * var(--pad));
+    max-width: clamp(270px, calc(100svh - var(--rest)), 640px);
+    margin: 0 auto;
+    padding: 4px;
+    border-radius: 13px;
     background: var(--sand-deep);
     background-image:
         radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.5) 0 1.5px, transparent 2px),
         radial-gradient(circle at 70% 60%, rgba(160, 120, 40, 0.18) 0 1.5px, transparent 2px);
     background-size: 22px 22px, 30px 30px;
-    box-shadow: inset 0 0 0 1px rgba(160, 120, 40, 0.25), 0 4px 0 #d9c28a;
+    box-shadow: inset 0 0 0 1px rgba(160, 120, 40, 0.25);
 }
 
 .board {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: clamp(3px, 1vw, 6px);
-    width: 100%;
-    max-width: min(100%, calc(100svh - 330px), 640px);
-    margin: 0 auto;
+    gap: clamp(3px, 0.8vw, 6px);
     aspect-ratio: 1 / 1;
 }
 
 .cell {
+    container-type: inline-size;
     width: 100%;
     aspect-ratio: 1 / 1;
     min-width: 0;
     min-height: 0;
-    border-radius: clamp(7px, 1.8vw, 12px);
+    border-radius: clamp(8px, 1.8vw, 12px);
     display: grid;
     place-items: center;
     background: rgba(255, 252, 242, 0.7);
     border: 1.5px dashed rgba(160, 120, 40, 0.38);
-    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
     position: relative;
+    touch-action: manipulation;
 }
 
 .cell.drag-over {
     background: #fff;
     border-color: var(--sea);
     border-style: solid;
-    transform: translateY(-1px);
+    box-shadow: 0 0 0 2px var(--sea);
 }
 
 .cell.filled {
-    border-style: solid;
-    border-color: rgba(255, 255, 255, 0.9);
-    background: rgba(255, 255, 255, 0.85);
+    border: 0;
+    background: none;
 }
 
+/* Sized from the cell itself, so numbers stay readable on every board size */
 .cell .token {
-    width: 76%;
-    height: 76%;
-    border-radius: 22%;
+    height: 100%;
     border-width: 1px;
-    box-shadow: 0 2px 0 rgba(8, 63, 74, 0.22);
-    touch-action: none;
-}
-
-.cell .token::before {
-    inset: 10%;
-    border-radius: 20%;
-}
-
-.cell .token-icon {
-    font-size: clamp(12px, 4.2vw, 23px);
+    border-radius: inherit;
+    box-shadow: none;
 }
 
 .cell .token-power {
-    left: 7%;
-    top: 7%;
-    padding: 1px 4px;
-    font-size: clamp(5px, 1.5vw, 8px);
+    display: none;
+}
+
+.cell .token-icon {
+    font-size: 42cqi;
 }
 
 .cell .token-value {
-    left: 7%;
-    right: 7%;
-    bottom: 7%;
-    height: 22%;
-    font-size: clamp(5px, 1.5vw, 8px);
+    font-size: 29cqi;
+    line-height: 1.25;
 }
 
+.cell .token-value.is-long {
+    font-size: 20cqi;
+}
+
+@container (min-width: 56px) {
+    .cell .token-power {
+        display: block;
+        font-size: 17cqi;
+    }
+
+    .cell .token-icon {
+        font-size: 34cqi;
+    }
+
+    .cell .token-value {
+        font-size: 24cqi;
+    }
+}
+
+/* The × badge would cover the numbers on small cells, so it marks removable items only in delete mode */
 .cell-remove {
     position: absolute;
-    right: -3px;
-    top: -3px;
-    width: 14px;
-    height: 14px;
+    right: -2px;
+    top: -2px;
+    width: 15px;
+    height: 15px;
     border-radius: 999px;
     display: none;
     place-items: center;
     color: #fff;
     background: var(--coral);
-    font-size: 9px;
+    border: 1px solid #fff;
+    font-size: 11px;
     font-weight: 800;
-    box-shadow: 0 2px 6px rgba(224, 79, 95, 0.35);
+    line-height: 1;
     pointer-events: none;
 }
 
-.cell.filled .cell-remove {
+.board.is-deleting .cell.filled .cell-remove {
     display: grid;
 }
 
-.placed-list {
-    margin-top: 12px;
-    margin-bottom: 4px;
-    padding: 12px 14px;
-    border-radius: 16px;
-    background: var(--foam);
-    border: 1px solid rgba(15, 139, 141, 0.14);
+/* ---------- Tool row ---------- */
+.board-tools {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding: 5px var(--pad);
 }
 
-.placed-list h3 {
-    margin: 0 0 8px;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 16px;
+.board-tools button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-height: 44px;
+    padding: 1px;
+    font-size: 11px;
+    line-height: 1;
+    white-space: normal;
+}
+
+.board-tools svg {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+}
+
+/* Narrow phones: slimmer item buttons, so "Lv.12" and "2,048" keep their room */
+@media (max-width: 374px) {
+    .token {
+        column-gap: 1px;
+    }
+
+    .token-icon {
+        font-size: 13px;
+    }
+
+    .token-power {
+        font-size: 9.5px;
+    }
+
+    .token-value {
+        padding: 0;
+        font-size: 12px;
+    }
+
+    .token-value.is-long {
+        font-size: 9px;
+    }
+}
+
+/* Smallest phones (320px class) */
+@media (max-width: 350px) {
+    .result-list {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: 4px;
+    }
+
+    .result-card {
+        padding-inline: 5px;
+    }
+
+    .result-label {
+        font-size: 10.5px;
+    }
+
+    .target-card select {
+        padding-left: 4px;
+        padding-right: 16px;
+        background-position: right 4px bottom 8px;
+        font-size: 15px;
+    }
+
+    .board-tools {
+        gap: 4px;
+    }
+
+    .board-tools button {
+        padding-inline: 0;
+        font-size: 10px;
+    }
+}
+
+/* ---------- Folded details: stats and how-to ---------- */
+.calc-more {
+    border-top: 1px solid var(--line);
+}
+
+.fold + .fold {
+    border-top: 1px solid var(--line);
+}
+
+.fold summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0 14px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    list-style: none;
+    touch-action: manipulation;
+}
+
+.fold summary::-webkit-details-marker {
+    display: none;
+}
+
+.fold summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: 0 4px 4px 0;
+    border: solid var(--sea-deep);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+}
+
+.fold[open] summary::after {
+    margin-bottom: -4px;
+    transform: rotate(225deg);
+}
+
+.fold-body {
+    margin: 0;
+    padding: 0 14px 12px;
+}
+
+.help-list {
+    display: grid;
+    gap: 5px;
+    padding-left: 32px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 .mini-line {
@@ -944,6 +1138,123 @@ button.cell {
     line-height: 1.55;
 }
 
+@media (min-width: 600px) {
+    .calc {
+        --rest: 446px;
+        --pad: 12px;
+        margin-top: 10px;
+    }
+
+    .summary {
+        border-radius: 21px 21px 0 0;
+    }
+
+    .result-list {
+        gap: 10px;
+    }
+
+    .result-card {
+        min-height: 74px;
+        padding: 8px 12px;
+        border-radius: 14px;
+    }
+
+    .result-label,
+    .result-note,
+    .progress-line {
+        font-size: 13px;
+    }
+
+    .result-value,
+    .result-card.done #missingValue {
+        font-size: 24px;
+    }
+
+    .target-card select {
+        padding: 42px 26px 0 11px;
+        background-position: right 11px bottom 13px;
+    }
+
+    .palette-hint {
+        padding: 8px 12px 0;
+        font-size: 13px;
+    }
+
+    .palette-wrap {
+        padding-block: 8px 10px;
+    }
+
+    .board-tools {
+        gap: 8px;
+        padding-block: 10px 12px;
+    }
+
+    .board-tools button {
+        flex-direction: row;
+        gap: 7px;
+        font-size: 13px;
+    }
+}
+
+/* One row of items once they fit side by side */
+@media (min-width: 720px) {
+    .palette {
+        grid-template-columns: repeat(var(--cols-wide, 12), calc((100% - 11 * var(--gap)) / var(--visible-wide, 12)));
+    }
+}
+
+/* Phones held sideways: board on the right, everything else beside it */
+@media (orientation: landscape) and (max-height: 500px) {
+    .app {
+        width: min(100% - 16px, 900px);
+    }
+
+    .calc {
+        --pad: 8px;
+        --side: min(calc(100svh - 12px), 46vw);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--side);
+        grid-template-rows: auto auto auto 1fr auto;
+        scroll-margin-top: 0;
+    }
+
+    .calc > :not(.board-wrap) {
+        grid-column: 1;
+    }
+
+    .summary {
+        position: static;
+        border-radius: 21px 0 0 0;
+    }
+
+    .board-wrap {
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        align-self: start;
+        width: calc(100% - 6px);
+        max-width: none;
+        margin: 6px 6px 6px 0;
+    }
+
+    .board-tools {
+        align-self: start;
+    }
+
+    .board-tools button {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 11px;
+    }
+
+    .palette {
+        grid-template-columns: repeat(var(--cols, 6), calc((100% - 6 * var(--gap)) / var(--visible, 6)));
+    }
+
+    .calc > .calc-more {
+        grid-column: 1 / -1;
+    }
+}
+
 .toast {
     position: fixed;
     left: 50%;
@@ -952,15 +1263,17 @@ button.cell {
     opacity: 0;
     pointer-events: none;
     z-index: 50;
+    width: max-content;
+    max-width: calc(100vw - 24px);
     padding: 11px 16px;
-    border-radius: 999px;
+    border-radius: 20px;
     color: #fff;
     background: var(--sea-night);
     box-shadow: 0 12px 28px rgba(8, 63, 74, 0.3);
     font-weight: 700;
     font-size: 13px;
+    text-align: center;
     transition: opacity 0.2s ease, transform 0.2s ease;
-    white-space: nowrap;
 }
 
 .toast.show {
@@ -1073,6 +1386,20 @@ button.cell {
     width: 24px;
     height: 24px;
     color: var(--bolt);
+}
+
+/* The floating guide button would cover board cells on phones. There the tool row carries the button,
+   and the floating one takes over once the calculator has scrolled away. */
+@media (max-width: 899px) {
+    body:not(.past-calc) .guide-fab {
+        display: none;
+    }
+}
+
+@media (min-width: 900px) {
+    .guide-inline {
+        display: none !important;
+    }
 }
 
 .guide-fab-label {
@@ -1352,353 +1679,44 @@ body.is-dragging .guide-fab {
     }
 }
 
-@media (max-width: 520px) {
-    .app {
-        width: min(100% - 12px, 760px);
-        padding-top: 6px;
-        padding-bottom: calc(18px + env(safe-area-inset-bottom));
-    }
-
-    .hero {
-        padding: 14px 14px 30px;
-        border-radius: 18px;
-    }
-
-    .hero-bolt {
-        width: 46px;
-        height: 46px;
-        right: 10px;
-        top: 46px;
-    }
-
-    .hero-wave {
-        height: 18px;
-    }
-
-    .hero-title-row {
-        padding-right: 56px;
-    }
-
-    .hero-badge {
-        padding: 4px 9px;
-        font-size: 11px;
-        margin-bottom: 8px;
-    }
-
-    h1 {
-        font-size: clamp(25px, 7.4vw, 34px);
-    }
-
-    .hero-credit {
-        font-size: 11px;
-        padding: 3px 10px 3px 7px;
-    }
-
-    .hero-credit-crown {
-        width: 14px;
-        height: 14px;
-    }
-
-    .topbar {
-        width: min(100% - 12px, 760px);
-        gap: 8px;
-        padding: 8px 12px 10px;
-    }
-
-    .topbar-title {
-        font-size: 18px;
-    }
-
-    .topbar-bolt {
-        width: 24px;
-        height: 24px;
-    }
-
-    .hero-top {
-        margin-bottom: 8px;
-    }
-
-    .hero-lang select {
-        max-width: 130px;
-        height: 32px;
-        padding: 4px 8px 4px 28px;
-        font-size: 12px;
-    }
-
-    .hero-lang-icon {
-        left: 8px;
-        width: 14px;
-        height: 14px;
-    }
-
-    .result-controls {
-        gap: 8px;
-        margin-bottom: 8px;
-    }
-
-    select,
-    .custom-input {
-        height: 40px;
-        font-size: 14px;
-        border-radius: 11px;
-    }
-
-    button:where(:not(.cell, .token)) {
-        min-height: 40px;
-        padding: 7px 10px;
-        font-size: 13px;
-        border-radius: 11px;
-    }
-
-    .panel {
-        margin-top: 8px;
-        border-radius: 18px;
-    }
-
-    .panel-head {
-        padding: 11px 12px 9px;
-    }
-
-    .panel-title {
-        font-size: 17px;
-    }
-
-    .panel-desc {
-        margin-top: 4px;
-        font-size: 12px;
-        line-height: 1.45;
-    }
-
-    .panel-body {
-        padding: 10px 12px 12px;
-    }
-
-    .result-list {
-        gap: 5px;
-    }
-
-    .result-card {
-        min-height: 64px;
-        padding: 8px 7px;
-        border-radius: 12px;
-    }
-
-    .result-label {
-        font-size: 10.5px;
-        margin-bottom: 3px;
-    }
-
-    .result-value {
-        font-size: clamp(16px, 5vw, 21px);
-    }
-
-    .result-note {
-        font-size: 9.5px;
-        margin-top: 3px;
-    }
-
-    .progress-box {
-        margin-top: 6px;
-        padding: 8px 9px 9px;
-        border-radius: 12px;
-    }
-
-    .progress-top {
-        font-size: 11px;
-        margin-bottom: 6px;
-    }
-
-    .progress-track {
-        height: 9px;
-    }
-
-    .palette-scroll-note {
-        font-size: 11px;
-    }
-
-    .palette-wrap {
-        padding: 6px 6px 7px;
-        margin-left: -12px;
-        margin-right: -12px;
-    }
-
-    .palette {
-        min-height: 74px;
-        gap: 7px;
-    }
-
-    .palette .token {
-        width: 50px;
-        height: 62px;
-        border-radius: 14px;
-    }
-
-    .palette .token-icon {
-        font-size: 21px;
-    }
-
-    .palette .token-power {
-        font-size: 8px;
-    }
-
-    .palette .token-value {
-        height: 16px;
-        font-size: 9px;
-    }
-
-    .board-tools {
-        margin: 9px 0 8px;
-        gap: 5px;
-    }
-
-    .board-tools .button-row {
-        gap: 5px;
-    }
-
-    .board-tools .button-row button {
-        min-height: 36px;
-        padding: 6px 9px;
-        font-size: 12px;
-        border-radius: 10px;
-    }
-
-    .board {
-        max-width: min(100%, calc(100svh - 300px));
-        gap: 3px;
-    }
-
-
-    .board-wrap {
-        padding: 5px;
-        margin-bottom: 12px;
-        border-radius: 15px;
-    }
-
-    .cell {
-        border-radius: 8px;
-    }
-
-    .cell .token {
-        width: 72%;
-        height: 72%;
-    }
-
-    .cell .token-icon {
-        font-size: clamp(10px, 4vw, 18px);
-    }
-
-    .cell .token-power {
-        font-size: clamp(4px, 1.4vw, 7px);
-        padding: 0 3px;
-    }
-
-    .cell .token-value {
-        font-size: clamp(4px, 1.4vw, 7px);
-    }
-}
-
-@media (max-width: 390px) {
-    :root {
-        --board-gap: 3px;
-    }
-
-    .app {
-        width: min(100% - 8px, 760px);
-    }
-
-    .hero {
-        padding: 12px 12px 26px;
-    }
-
-    .result-card {
-        min-height: 60px;
-        padding: 7px 5px;
-    }
-
-    .palette-scroll-note {
-        font-size: 10.5px;
-        line-height: 1.35;
-    }
-
-    .palette {
-        min-height: 66px;
-    }
-
-    .palette .token {
-        width: 46px;
-        height: 56px;
-    }
-
-    .palette .token-icon {
-        font-size: 19px;
-    }
-
-    .board-tools .button-row button {
-        min-height: 34px;
-        padding: 5px 7px;
-        font-size: 11px;
-        border-radius: 9px;
-    }
-
-    .board {
-        max-width: min(100%, calc(100svh - 285px));
-        gap: 3px;
-    }
-
-
-    .board-wrap {
-        padding: 4px;
-        margin-bottom: 10px;
-    }
-
-    .cell .token {
-        width: 70%;
-        height: 70%;
-    }
-
-    .cell .token-icon {
-        font-size: clamp(9px, 3.8vw, 16px);
-    }
-
-    .placed-list {
-        padding: 9px 10px;
-        margin-top: 9px;
-    }
-}
-
 /* ---------- Event switcher (合併島嶼 / 盆栽基地 / 遊戲中心) ---------- */
 .event-nav {
     display: flex;
-    gap: 8px;
-    margin-top: 12px;
-    padding: 2px 2px 5px;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-@supports not (scrollbar-width: none) {
-    .event-nav::-webkit-scrollbar {
-        display: none;
-    }
+    gap: 5px;
+    margin-top: 5px;
 }
 
 .event-tab {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    min-width: 0;
     min-height: 40px;
-    padding: 8px 15px;
+    padding: 4px 6px;
     border-radius: 999px;
     color: var(--ink);
     background: #fff;
     border: 1.5px solid var(--line-strong);
-    font-size: 14px;
+    font-size: clamp(12px, 3.5vw, 14px);
     font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
     text-decoration: none;
-    white-space: nowrap;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 600px) {
+    .event-nav {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .event-tab {
+        flex: 0 1 auto;
+        padding: 8px 16px;
+    }
 }
 
 /* Hover only on real hover devices, and never on the selected tab (a sticky touch hover
@@ -1714,13 +1732,12 @@ body.is-dragging .guide-fab {
     color: #fff;
     background: var(--sea-night);
     border-color: var(--sea-night);
-    box-shadow: 0 3px 0 #04262e;
+    box-shadow: 0 2px 0 #04262e;
 }
-
 
 /* ---------- Event reward lists ---------- */
 .event-slot {
-    scroll-margin-top: 84px;
+    scroll-margin-top: 58px;
 }
 
 .event-head {
@@ -1966,17 +1983,6 @@ body.is-dragging .guide-fab {
 }
 
 @media (max-width: 520px) {
-    .event-nav {
-        margin-top: 8px;
-        gap: 6px;
-    }
-
-    .event-tab {
-        min-height: 38px;
-        padding: 7px 12px;
-        font-size: 13px;
-    }
-
     .event-currency {
         width: 38px;
         height: 38px;
@@ -1986,9 +1992,42 @@ body.is-dragging .guide-fab {
         gap: 6px;
     }
 
+    /* Number and tag sit in the corners beside the art instead of on a row of their own */
     .ms {
-        padding: 6px 4px 7px;
+        position: relative;
+        padding: 6px 4px 6px;
         border-radius: 12px;
+    }
+
+    .ms-top {
+        position: absolute;
+        inset: 4px 4px auto;
+    }
+
+    .ms-n {
+        width: 20px;
+        height: 20px;
+        font-size: 11px;
+    }
+
+    .ms-tag {
+        padding-inline: 5px;
+    }
+
+    .ms.is-grand .ms-art {
+        margin-top: 14px;
+    }
+
+    .shop-stand {
+        padding: 8px;
+    }
+
+    .shop-items {
+        gap: 4px;
+    }
+
+    .shop-item {
+        padding: 3px 8px;
     }
 
     .ms-art {

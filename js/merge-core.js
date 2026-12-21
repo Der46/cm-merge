@@ -15,17 +15,19 @@ const AUTO_SCROLL_EDGE = 120;
 const AUTO_SCROLL_MAX_SPEED = 26;
 
 const paletteEl = document.getElementById("palette");
+const paletteWrapEl = document.getElementById("paletteWrap");
 const boardEl = document.getElementById("board");
+const summaryEl = document.getElementById("summary");
 const languageSelect = document.getElementById("languageSelect");
 const targetSelect = document.getElementById("targetSelect");
 const customTargetInput = document.getElementById("customTargetInput");
+const customRowEl = document.getElementById("customRow");
 const buildBtn = document.getElementById("buildBtn");
 const clearBtn = document.getElementById("clearBtn");
 const copyBtn = document.getElementById("copyBtn");
 const deleteModeBtn = document.getElementById("deleteModeBtn");
 
 const targetValueEl = document.getElementById("targetValue");
-const targetNoteEl = document.getElementById("targetNote");
 const currentValueEl = document.getElementById("currentValue");
 const placedNoteEl = document.getElementById("placedNote");
 const missingCardEl = document.getElementById("missingCard");
@@ -35,6 +37,8 @@ const progressTextEl = document.getElementById("progressText");
 const statusTextEl = document.getElementById("statusText");
 const progressBarEl = document.getElementById("progressBar");
 const statsListEl = document.getElementById("statsList");
+const topbarMissingEl = document.getElementById("topbarMissing");
+const topbarMissingValueEl = document.getElementById("topbarMissingValue");
 const toastEl = document.getElementById("toast");
 
 const icons = [
@@ -266,6 +270,7 @@ const createTokenElement = (item, mode, cellIndex) => {
     const value = document.createElement("span");
     value.className = "token-value";
     value.textContent = formatNumber(item.value);
+    if (item.value >= 100000) value.classList.add("is-long");
 
     token.append(power, icon, value);
 
@@ -313,9 +318,30 @@ const restoreFocus = (container, selector) => {
     if (selector) container.querySelector(selector)?.focus({ preventScroll: true });
 };
 
+// Two rows on phones (one row when it fits), one row on wide screens; everything visible without swiping
+// up to 14 items. Larger custom targets use wider tokens (longer numbers) and scroll sideways.
+const layoutPalette = () => {
+    const count = state.items.length;
+    const cols = count <= 6 ? count : Math.ceil(count / 2);
+
+    paletteEl.style.setProperty("--cols", cols);
+    paletteEl.style.setProperty("--visible", cols > 7 ? 5.6 : Math.max(cols, 5));
+    paletteEl.style.setProperty("--cols-wide", count);
+    paletteEl.style.setProperty("--visible-wide", count > 13 ? 12.6 : Math.max(count, 10));
+};
+
+const canScrollPalette = () => paletteWrapEl.scrollWidth > paletteWrapEl.clientWidth + 1;
+
+const syncPaletteScroll = () => {
+    paletteEl.classList.remove("can-scroll");
+    paletteEl.classList.toggle("can-scroll", canScrollPalette());
+};
+
 const renderPalette = () => {
     const focused = focusedSelector(paletteEl, "data-value");
     paletteEl.replaceChildren(...state.items.map((item) => createTokenElement(item, "palette")));
+    layoutPalette();
+    syncPaletteScroll();
     restoreFocus(paletteEl, focused);
 };
 
@@ -432,7 +458,8 @@ const onPointerMove = (event) => {
 
     if (!pointerDrag.started && distance < DRAG_THRESHOLD) return;
 
-    if (!pointerDrag.started && pointerDrag.from === "palette" && absX > absY * 1.15) {
+    // A sideways swipe scrolls the palette, but only when there is something to scroll to
+    if (!pointerDrag.started && pointerDrag.from === "palette" && absX > absY * 1.15 && canScrollPalette()) {
         cleanupPointerDrag();
         return;
     }
@@ -519,12 +546,20 @@ const startAutoScroll = () => {
         const y = pointerDrag.currentY;
         const viewportHeight = window.innerHeight;
 
+        // Scroll only towards a part of the board that is off screen (or under the sticky summary);
+        // otherwise the board would slide away while dropping into its first or last rows
+        const board = boardEl.getBoundingClientRect();
+        const summary = summaryEl.getBoundingClientRect();
+        const isSummaryAbove = summary.left < board.right && summary.right > board.left;
+        const hiddenAbove = board.top < (isSummaryAbove ? summary.bottom : 0);
+        const hiddenBelow = board.bottom > viewportHeight;
+
         let scrollSpeed = 0;
 
-        if (y < AUTO_SCROLL_EDGE) {
+        if (y < AUTO_SCROLL_EDGE && hiddenAbove) {
             const intensity = (AUTO_SCROLL_EDGE - y) / AUTO_SCROLL_EDGE;
             scrollSpeed = -AUTO_SCROLL_MAX_SPEED * intensity;
-        } else if (y > viewportHeight - AUTO_SCROLL_EDGE) {
+        } else if (y > viewportHeight - AUTO_SCROLL_EDGE && hiddenBelow) {
             const intensity = (y - (viewportHeight - AUTO_SCROLL_EDGE)) / AUTO_SCROLL_EDGE;
             scrollSpeed = AUTO_SCROLL_MAX_SPEED * intensity;
         }
@@ -632,6 +667,7 @@ const cleanupPointerDrag = () => {
 };
 
 const buildGame = () => {
+    customRowEl.hidden = targetSelect.value !== "custom";
     state.targetCount = getSelectedTargetCount();
     state.targetLevel = state.targetCount - 1; // 2^(targetCount - 1)
     state.target = 2 ** state.targetLevel;
@@ -767,12 +803,16 @@ const recalc = () => {
     const stats = getValueStats();
 
     targetValueEl.textContent = formatNumber(target);
-    targetNoteEl.textContent = t("targetNote");
 
     currentValueEl.textContent = formatNumber(current);
     placedNoteEl.textContent = `${t("placedNotePrefix")}${placedCount}${t("placedNoteSuffix")}`;
 
     missingValueEl.textContent = formatNumber(missing);
+    missingValueEl.classList.toggle("is-long", missing >= 100000);
+    missingNoteEl.hidden = missing > 0;
+    topbarMissingValueEl.textContent = formatNumber(missing);
+    topbarMissingEl.classList.toggle("done", missing === 0);
+    topbarMissingEl.setAttribute("aria-label", `${t("missingLightning")} ${formatNumber(missing)}`);
 
     if (missing === 0) {
         missingCardEl.classList.remove("missing");
@@ -788,7 +828,7 @@ const recalc = () => {
     } else {
         missingCardEl.classList.add("missing");
         missingCardEl.classList.remove("done");
-        missingNoteEl.textContent = `${t("missingNeedPrefix")}${formatNumber(missing)}${t("missingNeedSuffix")}`;
+        missingNoteEl.textContent = "";
         statusTextEl.textContent = t("notDone");
     }
 
@@ -803,6 +843,7 @@ const setDeleteMode = (on) => {
     state.deleteMode = on;
     deleteModeBtn.classList.toggle("active", on);
     deleteModeBtn.setAttribute("aria-pressed", String(on));
+    boardEl.classList.toggle("is-deleting", on);
 };
 
 const toggleDeleteMode = () => {
@@ -856,15 +897,18 @@ copyBtn.addEventListener("click", copyResult);
 deleteModeBtn.addEventListener("click", toggleDeleteMode);
 
 targetSelect.addEventListener("change", () => {
-    const isCustom = targetSelect.value === "custom";
-    customTargetInput.hidden = !isCustom;
-    if (isCustom && !customTargetInput.value) {
+    if (targetSelect.value === "custom" && !customTargetInput.value) {
         customTargetInput.value = "14";
     }
     buildGame();
 });
 
 customTargetInput.addEventListener("input", buildGame);
+
+new ResizeObserver(syncPaletteScroll).observe(paletteWrapEl);
+
+// Stats start folded on phones and open where there is room
+document.getElementById("statsBox").open = window.matchMedia("(min-width: 600px)").matches;
 
 languageSelect.addEventListener("change", () => {
     setLanguage(languageSelect.value);
@@ -873,6 +917,8 @@ languageSelect.addEventListener("change", () => {
 // ---------- Strategy guide ----------
 const guideFab = document.getElementById("guideFab");
 const guideFabLabel = document.getElementById("guideFabLabel");
+const guideInlineBtn = document.getElementById("guideInline");
+const guideInlineLabel = document.getElementById("guideInlineLabel");
 const guideDialog = document.getElementById("guideDialog");
 const guideTitleEl = document.getElementById("guideTitle");
 const guideSubEl = document.getElementById("guideSub");
@@ -936,12 +982,16 @@ const renderGuide = () => {
 
     if (!guide) {
         guideFab.hidden = true;
+        guideInlineBtn.hidden = true;
         return;
     }
 
     guideFab.hidden = false;
+    guideInlineBtn.hidden = false;
     guideFabLabel.textContent = guide.fab;
+    guideInlineLabel.textContent = guide.fab;
     guideFab.setAttribute("aria-label", guide.fabAria);
+    guideInlineBtn.setAttribute("aria-label", guide.fabAria);
     guideTitleEl.textContent = guide.title;
     guideSubEl.textContent = guide.subtitle;
     guideCloseBtn.setAttribute("aria-label", guide.close);
@@ -1006,6 +1056,7 @@ const closeGuide = () => {
 };
 
 guideFab.addEventListener("click", openGuide);
+guideInlineBtn.addEventListener("click", openGuide);
 guideCloseBtn.addEventListener("click", closeGuide);
 
 // Light dismiss comes from closedby="any" on the <dialog>; this fallback covers browsers without it (Safari).

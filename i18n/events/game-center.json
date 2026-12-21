@@ -89,7 +89,7 @@
     },
     "vi": {
         "barTitle": "Cuồng nhiệt trò chơi",
-        "barDesc": "Quay máy ở Trung tâm trò chơi để tích điểm. 24 cấp.",
+        "barDesc": "Quay máy ở Trung tâm game để tích điểm. 24 cấp.",
         "shopTitle": "Đổi thưởng Khu trò chơi",
         "shopDesc": "Dùng token xếp hình để đổi thưởng. Mỗi quầy có 4 món, đổi theo thứ tự.",
         "stand": "Quầy {n}",
@@ -116,7 +116,7 @@
             {
                 "title": "Cuồng nhiệt trò chơi",
                 "points": [
-                    "Quay máy ở Trung tâm trò chơi để tích điểm, **24** cấp",
+                    "Quay máy ở Trung tâm game để tích điểm, **24** cấp",
                     "Giải lớn là **70,000 lượt quay**",
                     "Thanh tiến độ cho nhiều **token xếp hình** để đổi ở Khu trò chơi"
                 ]

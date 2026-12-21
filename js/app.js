@@ -68,8 +68,7 @@ const activate = async (id, { scroll }) => {
         slot.hidden = false;
 
         if (scroll) {
-            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            slot.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+            slot.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
         }
     } catch (error) {
         console.error(`Event "${id}" failed to load`, error);
@@ -90,14 +89,19 @@ const start = () => {
     });
 };
 
-// Compact title bar: a fixed bar (no effect on page height) shown while the hero is scrolled out of view.
-// Observing the hero instead of resizing it avoids the layout feedback loop that made the old sticky hero flicker.
-const hero = document.getElementById("hero");
-const topbar = document.getElementById("topbar");
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Once the calculator (and its sticky summary) has scrolled away, the fixed title bar takes the top edge
+// and the floating guide button appears. Both are outside the page flow, so toggling them never moves content.
+const calc = document.getElementById("calc");
 
 new IntersectionObserver(([entry]) => {
-    topbar.classList.toggle("is-visible", !entry.isIntersecting);
-}, { rootMargin: "-56px 0px 0px 0px" }).observe(hero);
+    document.body.classList.toggle("past-calc", !entry.isIntersecting && entry.boundingClientRect.top < 0);
+}, { rootMargin: "-52px 0px 0px 0px" }).observe(calc);
+
+document.getElementById("topbarMissing").addEventListener("click", () => {
+    calc.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+});
 
 if (window.MergeCore && window.MergeCore.ready) {
     start();
