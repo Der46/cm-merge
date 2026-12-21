@@ -140,6 +140,7 @@
         "eventGameCenter": "遊戲中心",
         "contactLink": "聯絡網頁開發者",
         "contactHint": "加入 LINE 社群後，請標記 @CSL",
+        "loading": "載入中…",
         "eventLoadFailed": "載入失敗，請重新整理頁面。"
     },
     "en": {
@@ -283,6 +284,7 @@
         "eventGameCenter": "Game Center",
         "contactLink": "Contact the developer",
         "contactHint": "Join the LINE group, then tag @CSL",
+        "loading": "Loading…",
         "eventLoadFailed": "Could not load. Please refresh the page."
     },
     "vi": {
@@ -426,6 +428,7 @@
         "eventGameCenter": "Trung tâm game",
         "contactLink": "Liên hệ nhà phát triển",
         "contactHint": "Vào nhóm LINE rồi gắn thẻ @CSL",
+        "loading": "Đang tải…",
         "eventLoadFailed": "Không tải được. Hãy tải lại trang."
     },
     "ja": {
@@ -569,6 +572,7 @@
         "eventGameCenter": "ゲームセンター",
         "contactLink": "開発者に連絡",
         "contactHint": "LINEグループ参加後、@CSL をメンション",
+        "loading": "読み込み中…",
         "eventLoadFailed": "読み込めませんでした。ページを再読み込みしてください。"
     },
     "ko": {
@@ -712,6 +716,7 @@
         "eventGameCenter": "게임 센터",
         "contactLink": "개발자에게 문의",
         "contactHint": "LINE 그룹 참여 후 @CSL 태그",
+        "loading": "불러오는 중…",
         "eventLoadFailed": "불러오지 못했습니다. 페이지를 새로 고침하세요."
     },
     "th": {
@@ -855,6 +860,7 @@
         "eventGameCenter": "เกมเซ็นเตอร์",
         "contactLink": "ติดต่อผู้พัฒนา",
         "contactHint": "เข้ากลุ่ม LINE แล้วแท็ก @CSL",
+        "loading": "กำลังโหลด…",
         "eventLoadFailed": "โหลดไม่สำเร็จ โปรดรีเฟรชหน้า"
     },
     "id": {
@@ -998,6 +1004,7 @@
         "eventGameCenter": "Pusat Game",
         "contactLink": "Hubungi pengembang",
         "contactHint": "Gabung grup LINE lalu tandai @CSL",
+        "loading": "Memuat…",
         "eventLoadFailed": "Gagal memuat. Silakan muat ulang halaman."
     },
     "es": {
@@ -1141,6 +1148,7 @@
         "eventGameCenter": "Centro de juegos",
         "contactLink": "Contactar al desarrollador",
         "contactHint": "Únete al grupo de LINE y etiqueta a @CSL",
+        "loading": "Cargando…",
         "eventLoadFailed": "No se pudo cargar. Actualiza la página."
     },
     "pt": {
@@ -1284,6 +1292,7 @@
         "eventGameCenter": "Central de jogos",
         "contactLink": "Falar com o desenvolvedor",
         "contactHint": "Entre no grupo do LINE e marque @CSL",
+        "loading": "Carregando…",
         "eventLoadFailed": "Falha ao carregar. Atualize a página."
     }
 }

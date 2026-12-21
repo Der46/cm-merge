@@ -6,8 +6,8 @@
 
 const EVENTS = {
     island: { module: null },
-    bonsai: { module: "./events/bonsai.js?v=20261222g" },
-    "game-center": { module: "./events/game-center.js?v=20261222g" }
+    bonsai: { module: "./events/bonsai.js?v=20261222h" },
+    "game-center": { module: "./events/game-center.js?v=20261222h" }
 };
 const DEFAULT_EVENT = "island";
 
@@ -25,6 +25,37 @@ const eventFromHash = () => {
 
 // Set before the texts load, so an event link never flashes the calculator first
 document.body.dataset.event = eventFromHash();
+
+// Shown while an event's module and data load: the start screen's own size, so nothing jumps when it arrives.
+// The page is in the browser's cache after the first visit, so CSS waits a moment before showing it.
+const CARTRIDGE = `<svg class="hub-loading-art" viewBox="0 0 100 84" aria-hidden="true" focusable="false">
+    <ellipse cx="50" cy="78" rx="38" ry="5" fill="#2b1608" opacity=".35"/>
+    <rect x="4" y="22" width="92" height="56" rx="10" fill="#1564a0"/>
+    <rect x="4" y="14" width="92" height="57" rx="10" fill="#2f9fe0"/>
+    <path d="M8 34h7M8 42h7M8 50h7M85 34h7M85 42h7M85 50h7" stroke="#1564a0" stroke-width="3.500" stroke-linecap="round"/>
+    <rect x="18" y="1" width="64" height="55" rx="8" fill="#fffaf0"/>
+    <rect x="24" y="7" width="52" height="43" rx="5" fill="#ffd45c"/>
+    <path d="M53 12 40 31h9l-3 14 14-20h-9z" fill="#fff6d6" stroke="#c98a00" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+const loadingPanel = (core) => {
+    const panel = document.createElement("div");
+    const box = document.createElement("div");
+    const spinner = document.createElement("progress");
+    const label = document.createElement("p");
+
+    panel.className = "panel hub-panel";
+    box.className = "hub hub-loading";
+    spinner.className = "loading-spinner";
+    label.className = "hub-loading-text";
+    label.id = "eventLoadingText";
+    label.textContent = core.t("loading");
+    spinner.setAttribute("aria-labelledby", label.id);
+
+    box.innerHTML = CARTRIDGE;
+    box.append(spinner, label);
+    panel.appendChild(box);
+    return panel;
+};
 
 const markNav = (id) => {
     nav.querySelectorAll("a[data-event]").forEach((link) => {
@@ -57,6 +88,9 @@ const activate = async (id) => {
         core.setGuideExtra(null);
         return;
     }
+
+    slot.replaceChildren(loadingPanel(core));
+    slot.hidden = false;
 
     try {
         const mod = await import(entry.module);
