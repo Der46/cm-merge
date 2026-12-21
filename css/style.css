@@ -1901,9 +1901,9 @@ body[data-event]:not([data-event="island"]) .calc {
 .hub-bl { left: 1.5%; top: 71%; }
 .hub-br { right: 1.5%; top: 71%; }
 
-/* Here the bottom two open something, so their taller name plates need room */
+/* Here the left column and bottom right open something, so their taller name plates need room */
 .hub-game-center .hub-tl,
-.hub-game-center .hub-tr { top: 9%; }
+.hub-game-center .hub-tr { top: 8%; }
 .hub-game-center .hub-center { top: 15%; }
 .hub-game-center .hub-bl,
 .hub-game-center .hub-br { top: 66%; }
@@ -2027,6 +2027,148 @@ button.hub-open:focus-visible {
 
 .reward-sheet .split-note {
     margin: 0;
+}
+
+/* Daily Pass: one card per day, its missions beside the day name */
+.pass-week,
+.pass-tasks,
+.pass-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pass-week,
+.pass-tasks {
+    display: grid;
+    gap: 6px;
+}
+
+.pass-day {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    scroll-margin: 12px;
+}
+
+.pass-day.is-today {
+    border-color: var(--bolt-deep);
+    background: linear-gradient(160deg, #fff6d3, #ffe08a);
+    box-shadow: 0 2px 0 var(--bolt-deep);
+}
+
+.pass-date {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.pass-day-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.pass-today {
+    padding: 1px 5px;
+    white-space: nowrap;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--coral-deep);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.pass-task {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 5px 10px 5px 6px;
+    border-radius: 12px;
+}
+
+.pass-task.is-attack { background: #e8eff6; }
+.pass-task.is-raid { background: #ffe9ef; }
+.pass-task.is-twinFlames { background: #ffe8d9; }
+.pass-task.is-rapids { background: #dcf3fd; }
+.pass-task.is-trio { background: #f3eaff; }
+
+.pass-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.pass-text {
+    display: grid;
+}
+
+.pass-name {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.pass-time {
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+}
+
+.pass-amount {
+    font-family: var(--font-num);
+    font-size: 21px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.pass-steps {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.pass-step {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px 2px 5px;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.pass-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border: solid var(--ink-soft);
+    border-width: 2px 2px 0 0;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.pass-step-icon {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
 }
 
 /* Game Zone shop: stands of items bought in order */

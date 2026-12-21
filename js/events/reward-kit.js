@@ -126,7 +126,50 @@ const ICONS = {
         </g>
         <rect x="12" y="33" width="20" height="5" rx="2" fill="#1d2a5e"/>
         <path d="M40 14v14" stroke="#9aa9bd" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="40" cy="12" r="3.2" fill="#e2335a" stroke="#8f1f3a" stroke-width="1.2"/>`
+        <circle cx="40" cy="12" r="3.2" fill="#e2335a" stroke="#8f1f3a" stroke-width="1.2"/>`,
+    dailyPass: `
+        <rect x="6" y="9" width="36" height="34" rx="7" fill="#1564a0"/>
+        <rect x="6" y="7" width="36" height="33" rx="7" fill="#fff6e2" stroke="#1564a0" stroke-width="2"/>
+        <path d="M6 17v-3a7 7 0 0 1 7-7h22a7 7 0 0 1 7 7v3z" fill="#2f9fe0" stroke="#1564a0" stroke-width="2"/>
+        <path d="M15 4v7M33 4v7" stroke="#ffd45c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M14 27l7 7 13-14" fill="none" stroke="#1c7a2c" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 26.500l7 7 13-14" fill="none" stroke="#52c93f" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>`,
+    pig: `
+        <path d="M8 6c6-2 12 1 14 7l-9 8C8 17 6 11 8 6zM40 6c-6-2-12 1-14 7l9 8c5-4 7-10 5-15z" fill="#f48fae" stroke="#a83a60" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M11 9.500c3 0 6 2 7 5l-4 3.500c-2-2-3.500-5-3-8.500zM37 9.500c-3 0-6 2-7 5l4 3.500c2-2 3.500-5 3-8.500z" fill="#d9628a"/>
+        <ellipse cx="24" cy="27" rx="19" ry="17" fill="#ffb3c8" stroke="#a83a60" stroke-width="2"/>
+        <path d="M11 19c3-4 7-6 12-6" fill="none" stroke="#ffe0ea" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="15" cy="23" r="3" fill="#3b1a28"/><circle cx="33" cy="23" r="3" fill="#3b1a28"/><circle cx="16" cy="22" r="1" fill="#fff"/><circle cx="34" cy="22" r="1" fill="#fff"/>
+        <ellipse cx="10.500" cy="30" rx="3.500" ry="2.500" fill="#ff8aa9"/><ellipse cx="37.500" cy="30" rx="3.500" ry="2.500" fill="#ff8aa9"/>
+        <ellipse cx="24" cy="31" rx="9" ry="6.500" fill="#f77f9f" stroke="#a83a60" stroke-width="1.800"/>
+        <ellipse cx="20.500" cy="31" rx="1.800" ry="2.600" fill="#8c2a4c"/><ellipse cx="27.500" cy="31" rx="1.800" ry="2.600" fill="#8c2a4c"/>
+        <path d="M20 40.500q4 2 8 0" fill="none" stroke="#a83a60" stroke-width="1.800" stroke-linecap="round"/>`,
+    hammer: `
+        <g transform="translate(25 25) rotate(38) scale(.84) translate(-24 -23)">
+            <rect x="20.500" y="17" width="7" height="29" rx="3.500" fill="#c67a3a" stroke="#6b3a15" stroke-width="2"/>
+            <path d="M23 22v19" stroke="#eab27a" stroke-width="1.800" stroke-linecap="round"/>
+            <path d="M20.500 37h7M20.500 41h7" stroke="#6b3a15" stroke-width="1.500"/>
+            <rect x="11" y="6" width="26" height="13" rx="2" fill="#8fa3b8" stroke="#3a4a5e" stroke-width="2"/>
+            <rect x="5" y="3.500" width="9" height="18" rx="3" fill="#b9c8d8" stroke="#3a4a5e" stroke-width="2"/>
+            <rect x="34" y="3.500" width="9" height="18" rx="3" fill="#b9c8d8" stroke="#3a4a5e" stroke-width="2"/>
+            <path d="M8 7v7M37 7v7M17 9.500h14" stroke="#eef4fa" stroke-width="2" stroke-linecap="round"/>
+        </g>`,
+    bolt: `<path d="M28 3 9 27h12l-4 18 22-27H26z" fill="#ffc83d" stroke="#a86a00" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M25 11 16 23.500h8" fill="none" stroke="#fff3bd" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>`,
+    clock: `<circle cx="24" cy="24" r="19" fill="#fff" stroke="#0f8b8d" stroke-width="5"/>
+        <path d="M24 13v11l7 5" fill="none" stroke="#083f4a" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>`,
+    flame: `
+        <path d="M17 44C7 43 3 35 6 27c2-5 6-8 6-15 6 3 9 8 9 13 2-2 3-4 3-6 6 5 8 11 5 17-2 5-6 8-12 8z" fill="#ff7a2f" stroke="#b83a0a" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M33 44c9-1 12-9 9-16-2-5-6-7-6-15-6 3-9 9-8 14 1 4 2 8 0 12-1 3 1 5 5 5z" fill="#ff5230" stroke="#b83a0a" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M17 41c-5 0-7-4-6-8 1-3 4-4 4-8 5 4 8 8 7 12-1 3-3 4-5 4zM35 41c4-1 5-5 3-9-1-2-2-3-2-5-4 3-5 7-4 10 0 3 1 4 3 4z" fill="#ffd45c"/>`,
+    wave: `
+        <circle cx="24" cy="24" r="20" fill="#d8f5ff" stroke="#1d78b3" stroke-width="2.500"/>
+        <path d="M5 28C8 15 18 9 28 12c7 2 9 9 5 13-3 2-7 1-7-3-5 2-5 9 1 11 6 1 12-1 16-4-2 9-10 15-19 15C14 44 6 37 5 28z" fill="#2fa6e0" stroke="#1d78b3" stroke-width="1.500" stroke-linejoin="round"/>
+        <path d="M10 28c3-8 9-12 16-12M13 35c5 4 13 6 21 3" fill="none" stroke="#bdeaff" stroke-width="2.500" stroke-linecap="round"/>`,
+    sparkle: `<g stroke="#b06a00" stroke-width="1.800" stroke-linejoin="round">
+        <path d="M20 8c2 10 5 13 15 15-10 2-13 5-15 15-2-10-5-13-15-15 10-2 13-5 15-15z" fill="#ffd23f"/>
+        <path d="M37 3c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7z" fill="#ff9fd6"/>
+        <path d="M37 30c1 5.500 2 6.500 7 7.500-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7.500z" fill="#7fe0ff"/></g>`
 };
 
 export const makeEl = (tag, className, text) => {

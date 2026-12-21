@@ -45,7 +45,24 @@
         "hubOpen": "查看獎勵",
         "hubDaily": "每日通行證",
         "hubGamer": "玩家通行證",
-        "hubHaven": "合併樂園"
+        "hubHaven": "合併樂園",
+        "hubTasks": "查看任務",
+        "pass": {
+            "desc": "一週的攻擊、偷襲任務與限時活動。時間為台灣時間（UTC+8）。",
+            "today": "今天",
+            "attack": "攻擊",
+            "raid": "偷襲",
+            "lightning": "閃電",
+            "updates": "{t} 更新",
+            "appears": "{t} 出現",
+            "timer": "登入倒數 {h}H",
+            "finish": "登入倒數 {h}H 內完成",
+            "events": {
+                "twinFlames": "雙生火焰",
+                "rapids": "激流狂潮",
+                "trio": "閃亮三重奏"
+            }
+        }
     },
     "en": {
         "barTitle": "Gamer Madness",
@@ -93,7 +110,24 @@
         "hubOpen": "View rewards",
         "hubDaily": "Daily Pass",
         "hubGamer": "Gamer's Pass",
-        "hubHaven": "Merge Haven"
+        "hubHaven": "Merge Haven",
+        "hubTasks": "View missions",
+        "pass": {
+            "desc": "The week's attack and raid missions and timed events. Times are Taiwan time (UTC+8).",
+            "today": "Today",
+            "attack": "Attack",
+            "raid": "Raid",
+            "lightning": "Lightning",
+            "updates": "Updates {t}",
+            "appears": "Appears {t}",
+            "timer": "{h}h from login",
+            "finish": "Finish within {h}h of login",
+            "events": {
+                "twinFlames": "Twin Flames",
+                "rapids": "Raging Rapids",
+                "trio": "Shining Trio"
+            }
+        }
     },
     "vi": {
         "barTitle": "Cuồng nhiệt trò chơi",
@@ -141,7 +175,24 @@
         "hubOpen": "Xem thưởng",
         "hubDaily": "Vé hằng ngày",
         "hubGamer": "Vé game thủ",
-        "hubHaven": "Thiên đường hợp nhất"
+        "hubHaven": "Thiên đường hợp nhất",
+        "hubTasks": "Xem nhiệm vụ",
+        "pass": {
+            "desc": "Nhiệm vụ tấn công, đột kích và sự kiện giới hạn trong tuần. Giờ Đài Loan (UTC+8).",
+            "today": "Hôm nay",
+            "attack": "Tấn công",
+            "raid": "Đột kích",
+            "lightning": "Tia sét",
+            "updates": "Cập nhật {t}",
+            "appears": "Xuất hiện {t}",
+            "timer": "{h} giờ từ lúc đăng nhập",
+            "finish": "Xong trong {h} giờ từ lúc đăng nhập",
+            "events": {
+                "twinFlames": "Song hỏa",
+                "rapids": "Dòng nước cuồng nộ",
+                "trio": "Bộ ba lấp lánh"
+            }
+        }
     },
     "ja": {
         "barTitle": "ゲームフィーバー",
@@ -189,7 +240,24 @@
         "hubOpen": "報酬を見る",
         "hubDaily": "デイリーパス",
         "hubGamer": "ゲーマーパス",
-        "hubHaven": "マージヘブン"
+        "hubHaven": "マージヘブン",
+        "hubTasks": "任務を見る",
+        "pass": {
+            "desc": "1週間の攻撃・襲撃任務と期間限定イベント。時刻は台湾時間（UTC+8）です。",
+            "today": "今日",
+            "attack": "攻撃",
+            "raid": "襲撃",
+            "lightning": "雷",
+            "updates": "{t} 更新",
+            "appears": "{t} 出現",
+            "timer": "ログインから{h}時間",
+            "finish": "ログインから{h}時間以内",
+            "events": {
+                "twinFlames": "ツインフレイム",
+                "rapids": "激流ラッシュ",
+                "trio": "きらめきトリオ"
+            }
+        }
     },
     "ko": {
         "barTitle": "게임 피버",
@@ -237,7 +305,24 @@
         "hubOpen": "보상 보기",
         "hubDaily": "데일리 패스",
         "hubGamer": "게이머 패스",
-        "hubHaven": "합치기 천국"
+        "hubHaven": "합치기 천국",
+        "hubTasks": "임무 보기",
+        "pass": {
+            "desc": "한 주의 공격·습격 임무와 기간 한정 이벤트. 시간은 대만 시간(UTC+8)입니다.",
+            "today": "오늘",
+            "attack": "공격",
+            "raid": "습격",
+            "lightning": "번개",
+            "updates": "{t} 갱신",
+            "appears": "{t} 등장",
+            "timer": "로그인 후 {h}시간",
+            "finish": "로그인 후 {h}시간 안에 완료",
+            "events": {
+                "twinFlames": "쌍둥이 불꽃",
+                "rapids": "격류 러시",
+                "trio": "반짝이는 트리오"
+            }
+        }
     },
     "th": {
         "barTitle": "เกมฟีเวอร์",
@@ -285,7 +370,24 @@
         "hubOpen": "ดูรางวัล",
         "hubDaily": "พาสรายวัน",
         "hubGamer": "พาสเกมเมอร์",
-        "hubHaven": "สวรรค์แห่งการรวม"
+        "hubHaven": "สวรรค์แห่งการรวม",
+        "hubTasks": "ดูภารกิจ",
+        "pass": {
+            "desc": "ภารกิจโจมตี ปล้น และกิจกรรมจำกัดเวลาตลอดสัปดาห์ เวลาไต้หวัน (UTC+8)",
+            "today": "วันนี้",
+            "attack": "โจมตี",
+            "raid": "ปล้น",
+            "lightning": "สายฟ้า",
+            "updates": "อัปเดต {t}",
+            "appears": "ปรากฏ {t}",
+            "timer": "{h} ชม. หลังล็อกอิน",
+            "finish": "เสร็จใน {h} ชม. หลังล็อกอิน",
+            "events": {
+                "twinFlames": "เปลวไฟคู่",
+                "rapids": "กระแสน้ำเชี่ยว",
+                "trio": "สามประกาย"
+            }
+        }
     },
     "id": {
         "barTitle": "Demam Game",
@@ -333,7 +435,24 @@
         "hubOpen": "Lihat hadiah",
         "hubDaily": "Pass Harian",
         "hubGamer": "Pass Gamer",
-        "hubHaven": "Surga Merge"
+        "hubHaven": "Surga Merge",
+        "hubTasks": "Lihat misi",
+        "pass": {
+            "desc": "Misi serangan, penyerbuan, dan acara terbatas selama seminggu. Waktu Taiwan (UTC+8).",
+            "today": "Hari ini",
+            "attack": "Serangan",
+            "raid": "Penyerbuan",
+            "lightning": "Petir",
+            "updates": "Diperbarui {t}",
+            "appears": "Muncul {t}",
+            "timer": "{h} jam sejak login",
+            "finish": "Selesai dalam {h} jam sejak login",
+            "events": {
+                "twinFlames": "Api Kembar",
+                "rapids": "Arus Deras",
+                "trio": "Trio Berkilau"
+            }
+        }
     },
     "es": {
         "barTitle": "Locura por los Juegos",
@@ -381,7 +500,24 @@
         "hubOpen": "Ver premios",
         "hubDaily": "Pase diario",
         "hubGamer": "Pase de jugador",
-        "hubHaven": "Paraíso de fusión"
+        "hubHaven": "Paraíso de fusión",
+        "hubTasks": "Ver misiones",
+        "pass": {
+            "desc": "Misiones de ataque y asalto y eventos limitados de la semana. Hora de Taiwán (UTC+8).",
+            "today": "Hoy",
+            "attack": "Ataque",
+            "raid": "Asalto",
+            "lightning": "Rayos",
+            "updates": "Se actualiza: {t}",
+            "appears": "Aparece: {t}",
+            "timer": "{h} h desde que entras",
+            "finish": "Complétalo en {h} h tras entrar",
+            "events": {
+                "twinFlames": "Llamas gemelas",
+                "rapids": "Rápidos furiosos",
+                "trio": "Trío brillante"
+            }
+        }
     },
     "pt": {
         "barTitle": "Loucura dos Jogos",
@@ -429,6 +565,23 @@
         "hubOpen": "Ver prêmios",
         "hubDaily": "Passe diário",
         "hubGamer": "Passe gamer",
-        "hubHaven": "Paraíso da fusão"
+        "hubHaven": "Paraíso da fusão",
+        "hubTasks": "Ver missões",
+        "pass": {
+            "desc": "Missões de ataque e assalto e eventos limitados da semana. Horário de Taiwan (UTC+8).",
+            "today": "Hoje",
+            "attack": "Ataque",
+            "raid": "Assalto",
+            "lightning": "Raios",
+            "updates": "Atualiza: {t}",
+            "appears": "Aparece: {t}",
+            "timer": "{h} h após o login",
+            "finish": "Conclua em {h} h após o login",
+            "events": {
+                "twinFlames": "Chamas gêmeas",
+                "rapids": "Corredeira furiosa",
+                "trio": "Trio brilhante"
+            }
+        }
     }
 }

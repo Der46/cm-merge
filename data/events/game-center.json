@@ -295,5 +295,89 @@
                 }
             ]
         ]
+    },
+    "dailyPass": {
+        "timeZone": "Asia/Taipei",
+        "days": [
+            [
+                {
+                    "time": "21:05",
+                    "type": "attack",
+                    "amount": 137500
+                }
+            ],
+            [
+                {
+                    "time": "21:05",
+                    "type": "raid",
+                    "amount": 59000
+                }
+            ],
+            [
+                {
+                    "time": "02:00",
+                    "type": "twinFlames",
+                    "raid": 25000,
+                    "lightning": [
+                        25
+                    ],
+                    "hours": 10
+                },
+                {
+                    "time": "02:00",
+                    "type": "rapids",
+                    "lightning": [
+                        40
+                    ],
+                    "hours": 15
+                },
+                {
+                    "time": "21:05",
+                    "type": "attack",
+                    "amount": 152500
+                }
+            ],
+            [
+                {
+                    "time": "02:00",
+                    "type": "trio",
+                    "raid": 25000,
+                    "lightning": [
+                        25,
+                        15,
+                        8,
+                        4
+                    ],
+                    "hours": 12,
+                    "mustFinish": true
+                },
+                {
+                    "time": "21:05",
+                    "type": "raid",
+                    "amount": 170000
+                }
+            ],
+            [
+                {
+                    "time": "21:05",
+                    "type": "attack",
+                    "amount": 435000
+                }
+            ],
+            [
+                {
+                    "time": "21:05",
+                    "type": "raid",
+                    "amount": 102500
+                }
+            ],
+            [
+                {
+                    "time": "21:05",
+                    "type": "attack",
+                    "amount": 235000
+                }
+            ]
+        ]
     }
 }

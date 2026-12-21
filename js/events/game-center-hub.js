@@ -1,7 +1,7 @@
 // Game Center start screen, drawn after the in-game one: a purple console on a round rug with four cartridges.
-// Play Zone (bottom left) and Gamer Madness (bottom right) open a reward sheet; the rest are pictures only.
+// Daily Pass (top left), Play Zone (bottom left) and Gamer Madness (bottom right) open a sheet; the rest are pictures only.
 
-import { coin, gamepad, cartridge, consoleArt, picture, opener, hubFrame, DAILY, GAMER } from "./hub-kit.js?v=20261222d";
+import { coin, gamepad, cartridge, consoleArt, picture, opener, hubFrame, DAILY, GAMER } from "./hub-kit.js?v=20261222e";
 
 const book = (x, width, height, color, band) =>
     `<rect x="${x}" y="${43 - height}" width="${width}" height="${height}" rx="1.5" fill="${color}"/><path d="M${x} ${49 - height}h${width}M${x} 38h${width}" stroke="${band}" stroke-width="2"/>`;
@@ -72,8 +72,8 @@ const CONSOLE = consoleArt({
     }
 });
 
-export const gameCenterHub = ({ strings, openShop, openFrenzy }) => hubFrame("game-center", SCENE, [
-    picture("tl", DAILY, strings.hubDaily),
+export const gameCenterHub = ({ strings, openDaily, openShop, openFrenzy }) => hubFrame("game-center", SCENE, [
+    opener("tl", DAILY, strings.hubDaily, strings.hubTasks, openDaily),
     picture("tr", GAMER, strings.hubGamer),
     picture("center", CONSOLE, strings.hubHaven),
     opener("bl", ZONE, strings.shopTitle, strings.hubOpen, openShop),

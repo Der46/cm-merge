@@ -3,7 +3,7 @@
 // All artwork is static markup (no user data goes into it). Labels are HTML, so they translate and wrap.
 // Places: "tl", "tr", "center", "bl", "br".
 
-import { makeEl, icon } from "./reward-kit.js?v=20261222d";
+import { makeEl, icon } from "./reward-kit.js?v=20261222e";
 
 export const svg = (viewBox, className, body) =>
     `<svg class="${className}" viewBox="${viewBox}" aria-hidden="true" focusable="false">${body}</svg>`;
@@ -171,6 +171,7 @@ export const openSheet = (sheet, { currency, title, desc, closeLabel, content })
     sheet.replaceChildren(head, body);
     sheet.showModal();
     body.scrollTop = 0;
+    body.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
 
     try {
         if (!history.state?.sheet) history.pushState({ sheet: true }, "");
