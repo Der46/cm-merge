@@ -1,5 +1,27 @@
 let i18n = {};
-let currentLang = localStorage.getItem("mergeIslandLang") || "zh-Hant";
+
+// The language choice is shared by all the guide sites; the old key is only read, for returning visitors.
+const LANG_KEY = "coin999_lang";
+const OLD_LANG_KEY = "mergeIslandLang";
+const LANGS = ["zh-Hant", "en", "vi", "ja", "ko", "th", "id", "es", "pt"];
+
+const matchLang = (value) => {
+    const code = String(value || "").toLowerCase();
+    if (code.startsWith("zh")) return "zh-Hant";
+    if (code.startsWith("pt")) return "pt";
+    return LANGS.includes(code) ? code : null;
+};
+
+const readLang = (key) => {
+    try {
+        return matchLang(localStorage.getItem(key));
+    } catch {
+        return null;
+    }
+};
+
+let currentLang = matchLang(new URLSearchParams(location.search).get("lang")) ||
+    readLang(LANG_KEY) || readLang(OLD_LANG_KEY) || "zh-Hant";
 
 const t = (key) => {
     if (i18n[currentLang] && i18n[currentLang][key]) return i18n[currentLang][key];
@@ -19,6 +41,7 @@ const paletteWrapEl = document.getElementById("paletteWrap");
 const boardEl = document.getElementById("board");
 const summaryEl = document.getElementById("summary");
 const languageSelect = document.getElementById("languageSelect");
+const languageShortEl = document.getElementById("languageShort");
 const targetSelect = document.getElementById("targetSelect");
 const customTargetInput = document.getElementById("customTargetInput");
 const customRowEl = document.getElementById("customRow");
@@ -103,11 +126,6 @@ const loadI18n = async () => {
     if (!response.ok) throw new Error("Unable to load i18n.json");
 
     i18n = await response.json();
-
-    if (!i18n[currentLang]) {
-        currentLang = "zh-Hant";
-        localStorage.setItem("mergeIslandLang", currentLang);
-    }
 };
 
 const formatTargetOptionLabel = (count) => {
@@ -167,6 +185,7 @@ const applyStaticI18n = () => {
     });
 
     languageSelect.value = currentLang;
+    languageShortEl.textContent = currentLang === "zh-Hant" ? "中文" : currentLang.toUpperCase();
     renderTargetOptions();
     renderGuide();
 };
@@ -175,12 +194,26 @@ const setLanguage = (lang) => {
     if (!i18n[lang]) return;
 
     currentLang = lang;
-    localStorage.setItem("mergeIslandLang", currentLang);
 
     applyStaticI18n();
     renderPalette();
     recalc();
     announceLanguage();
+};
+
+// Only a choice made in the picker is stored; it also replaces a ?lang= in the address
+const pickLanguage = (lang) => {
+    try {
+        localStorage.setItem(LANG_KEY, lang);
+    } catch { /* storage blocked: the choice lasts for this visit */ }
+
+    const url = new URL(location.href);
+    if (url.searchParams.has("lang")) {
+        url.searchParams.delete("lang");
+        history.replaceState(history.state, "", url);
+    }
+
+    setLanguage(lang);
 };
 
 const formatNumber = (value) => {
@@ -906,7 +939,13 @@ new ResizeObserver(syncPaletteScroll).observe(paletteWrapEl);
 document.getElementById("statsBox").open = window.matchMedia("(min-width: 600px)").matches;
 
 languageSelect.addEventListener("change", () => {
-    setLanguage(languageSelect.value);
+    pickLanguage(languageSelect.value);
+});
+
+// Back button: the page may return from memory after the language was changed on another site
+window.addEventListener("pageshow", (event) => {
+    const saved = event.persisted && readLang(LANG_KEY);
+    if (saved && saved !== currentLang) setLanguage(saved);
 });
 
 // ---------- Strategy guide ----------

@@ -72,9 +72,9 @@ body.is-dragging {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 4px 8px 4px 12px;
+    gap: 4px;
+    min-height: 52px;
+    padding: 4px 6px 4px 4px;
     border-radius: 16px;
     color: #fff;
     background:
@@ -83,15 +83,61 @@ body.is-dragging {
     box-shadow: var(--shadow);
 }
 
+/* The credit sits beside the title when both fit, below it otherwise */
 .hero-text {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
 }
 
 .hero-bolt,
-.hero-wave,
-.hero-badge {
+.hero-wave {
     display: none;
+}
+
+/* First item of both title bars: back to the schedule, the entry page of all the guides */
+.home-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    pointer-events: auto;
+}
+
+.home-link svg {
+    width: 22px;
+    height: 22px;
+}
+
+.home-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.home-link:focus-visible {
+    outline-color: var(--bolt);
+    outline-offset: -2px;
+}
+
+@media (max-width: 600px) {
+    .home-link-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
 }
 
 h1 {
@@ -166,8 +212,8 @@ html:not(:lang(zh)) h1 {
     width: min(100% - 8px, 760px);
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 8px 6px 12px;
+    gap: 4px;
+    padding: 0 8px 0 4px;
     border-radius: 0 0 16px 16px;
     color: #fff;
     background:
@@ -219,7 +265,8 @@ html:not(:lang(zh)) h1 {
 
 .hero-lang-icon {
     position: absolute;
-    left: 9px;
+    left: 11px;
+    z-index: 1;
     width: 18px;
     height: 18px;
     color: #dff5f1;
@@ -231,8 +278,8 @@ html:not(:lang(zh)) h1 {
     field-sizing: content;
     width: auto;
     max-width: 128px;
-    height: 40px;
-    padding: 0 10px 0 32px;
+    height: 44px;
+    padding: 0 12px 0 34px;
     appearance: none;
     border-radius: 999px;
     color: #fff;
@@ -257,16 +304,31 @@ html:not(:lang(zh)) h1 {
     background: #fff;
 }
 
-/* Narrow phones: globe only, so the title keeps its room */
-@media (max-width: 385px) {
-    .hero-lang select {
-        width: 40px;
-        padding: 0;
-        color: transparent;
+.hero-lang-short {
+    display: none;
+}
+
+/* Phones: the pill shows a short form (中文, EN, ...) and the select fills it, so the title keeps its room */
+@media (max-width: 599px) {
+    .hero-lang-short {
+        display: block;
+        z-index: 1;
+        padding: 0 11px 0 33px;
+        font-size: 14px;
+        font-weight: 700;
+        pointer-events: none;
     }
 
-    .hero-lang-icon {
-        left: 11px;
+    .hero-lang {
+        height: 44px;
+    }
+
+    .hero-lang select {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        padding: 0;
+        color: transparent;
     }
 }
 
@@ -277,8 +339,8 @@ html:not(:lang(zh)) h1 {
     }
 
     .hero {
-        gap: 14px;
-        padding: 16px 18px 32px;
+        gap: 12px;
+        padding: 14px 16px 30px 12px;
         border-radius: var(--radius-xl);
         overflow: hidden;
     }
@@ -307,24 +369,20 @@ html:not(:lang(zh)) h1 {
         pointer-events: none;
     }
 
-    .hero-badge {
-        display: inline-block;
-        margin-bottom: 6px;
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: var(--bolt);
-        color: var(--ink);
-        font-weight: 800;
-        font-size: 12px;
-        box-shadow: 0 2px 0 var(--bolt-deep);
-    }
-
     h1 {
         font-size: 30px;
     }
 
     html:not(:lang(zh)) h1 {
         font-size: clamp(18px, 2.9vw, 24px);
+    }
+
+    .hero-text {
+        gap: 6px 12px;
+    }
+
+    .home-link {
+        padding: 0 10px;
     }
 
     .hero-credit {
@@ -334,7 +392,7 @@ html:not(:lang(zh)) h1 {
 
     .topbar {
         width: min(100% - 16px, 760px);
-        padding: 7px 14px 9px;
+        padding: 1px 14px 2px 4px;
     }
 
     .topbar-title {
@@ -506,7 +564,7 @@ button:where(:not(.cell, .token)):active {
 /* --rest: the height of everything around the board up to the tool row. The board takes what is left of the
    first screen, so header, missing amount, items, board and tools fit together without scrolling. */
 .calc {
-    --rest: 358px;
+    --rest: 364px;
     --pad: 6px;
     position: relative;
     margin-top: 5px;

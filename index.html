@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>合併島嶼矩陣閃電計算器</title>
+    <title>合併島嶼計算器</title>
     <meta name="theme-color" content="#0a5e69">
     <link rel="icon" type="image/svg+xml" href="./icon.svg">
     <link rel="apple-touch-icon" href="./icon.svg">
@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Huninn&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./css/style.css?v=20261222h">
+    <link rel="stylesheet" href="./css/style.css?v=20261226a">
 </head>
 
 <body>
@@ -31,40 +31,32 @@
         })();
     </script>
 
-    <div id="topbar" class="topbar">
-        <span class="topbar-title" aria-hidden="true" data-i18n="heroTitle">矩陣式閃電計算器</span>
-        <button type="button" class="hero-credit" data-crew-open aria-haspopup="dialog">
-            <svg class="hero-credit-crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19 18H5z" fill="currentColor" stroke="#8a5600" stroke-width="1.4" stroke-linejoin="round" />
-                <circle cx="3" cy="8" r="1.6" fill="currentColor" /><circle cx="12" cy="4.5" r="1.6" fill="currentColor" /><circle cx="21" cy="8" r="1.6" fill="currentColor" />
-                <path d="M6 20.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <span data-i18n="heroCredit">大佬群製作</span>
-        </button>
-    </div>
-
     <main class="app">
         <section id="hero" class="hero">
+            <a class="home-link" href="https://der46.github.io/coin-schedule/">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
+                <span class="home-link-text" data-i18n="homeLink">首頁</span>
+            </a>
             <svg class="hero-bolt" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path fill="currentColor" stroke="#d99100" stroke-width="1" stroke-linejoin="round" d="M13.5 1.5 4.5 13.5h6l-1.5 9 9.5-12.5h-6.2z" />
             </svg>
             <div class="hero-text">
-                <div class="hero-badge" data-i18n="heroBadge">合併島嶼工具</div>
-                <h1 data-i18n="heroTitle">矩陣式閃電計算器</h1>
+                <h1 data-i18n="heroTitle">合併島嶼計算器</h1>
+                <button type="button" class="hero-credit" data-crew-open aria-haspopup="dialog">
+                    <svg class="hero-credit-crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19 18H5z" fill="currentColor" stroke="#8a5600" stroke-width="1.4" stroke-linejoin="round" />
+                        <circle cx="3" cy="8" r="1.6" fill="currentColor" /><circle cx="12" cy="4.5" r="1.6" fill="currentColor" /><circle cx="21" cy="8" r="1.6" fill="currentColor" />
+                        <path d="M6 20.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span data-i18n="heroCredit">大佬群製作</span>
+                </button>
             </div>
-            <button type="button" class="hero-credit" data-crew-open aria-haspopup="dialog">
-                <svg class="hero-credit-crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19 18H5z" fill="currentColor" stroke="#8a5600" stroke-width="1.4" stroke-linejoin="round" />
-                    <circle cx="3" cy="8" r="1.6" fill="currentColor" /><circle cx="12" cy="4.5" r="1.6" fill="currentColor" /><circle cx="21" cy="8" r="1.6" fill="currentColor" />
-                    <path d="M6 20.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-                <span data-i18n="heroCredit">大佬群製作</span>
-            </button>
             <div class="hero-lang">
                 <svg class="hero-lang-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
                     <path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.6" />
                 </svg>
+                <span id="languageShort" class="hero-lang-short" aria-hidden="true">中文</span>
                 <label class="sr-only" for="languageSelect" data-i18n="languageLabel">語言</label>
                 <select id="languageSelect">
                     <option value="zh-Hant">中文</option>
@@ -82,6 +74,23 @@
                 <path fill="currentColor" d="M0 14 C 50 2, 100 2, 150 12 S 250 24, 300 12 S 370 4, 400 10 V26 H0 Z" />
             </svg>
         </section>
+
+        <!-- Compact bar for the reward pages, shown once the hero has scrolled away -->
+        <div id="topbar" class="topbar">
+            <a class="home-link" href="https://der46.github.io/coin-schedule/">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
+                <span class="home-link-text" data-i18n="homeLink">首頁</span>
+            </a>
+            <span class="topbar-title" aria-hidden="true" data-i18n="heroTitle">合併島嶼計算器</span>
+            <button type="button" class="hero-credit" data-crew-open aria-haspopup="dialog">
+                <svg class="hero-credit-crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19 18H5z" fill="currentColor" stroke="#8a5600" stroke-width="1.4" stroke-linejoin="round" />
+                    <circle cx="3" cy="8" r="1.6" fill="currentColor" /><circle cx="12" cy="4.5" r="1.6" fill="currentColor" /><circle cx="21" cy="8" r="1.6" fill="currentColor" />
+                    <path d="M6 20.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span data-i18n="heroCredit">大佬群製作</span>
+            </button>
+        </div>
 
         <nav id="eventNav" class="event-nav" aria-label="活動">
             <a class="event-tab" href="#island" data-event="island" data-i18n="eventIsland">合併島嶼</a>
@@ -249,8 +258,8 @@
 
     <div id="toast" class="toast" role="status"></div>
 
-    <script src="./js/merge-core.js?v=20261222h" defer></script>
-    <script type="module" src="./js/app.js?v=20261222h"></script>
+    <script src="./js/merge-core.js?v=20261226a" defer></script>
+    <script type="module" src="./js/app.js?v=20261226a"></script>
     <script type="module" src="./js/crew.js"></script>
 </body>
 

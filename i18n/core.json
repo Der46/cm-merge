@@ -1,8 +1,8 @@
 {
     "zh-Hant": {
-        "pageTitle": "合併島嶼矩陣閃電計算器",
-        "heroBadge": "合併島嶼工具",
-        "heroTitle": "矩陣式閃電計算器",
+        "pageTitle": "合併島嶼計算器",
+        "heroTitle": "合併島嶼計算器",
+        "homeLink": "首頁",
         "heroCredit": "大佬群製作",
         "languageLabel": "語言",
         "targetSelectLabel": "目標合併值",
@@ -144,9 +144,9 @@
         "eventLoadFailed": "載入失敗，請重新整理頁面。"
     },
     "en": {
-        "pageTitle": "Merge Islands Matrix Lightning Calculator",
-        "heroBadge": "Merge Islands Tool",
-        "heroTitle": "Matrix Lightning Calculator",
+        "pageTitle": "Merge Island Calculator",
+        "heroTitle": "Merge Island Calculator",
+        "homeLink": "Home",
         "heroCredit": "By 大佬群",
         "languageLabel": "Language",
         "targetSelectLabel": "Target Value",
@@ -288,9 +288,9 @@
         "eventLoadFailed": "Could not load. Please refresh the page."
     },
     "vi": {
-        "pageTitle": "Máy Tính Tia Sét Ma Trận Merge Islands",
-        "heroBadge": "Công cụ Merge Islands",
-        "heroTitle": "Máy Tính Tia Sét Ma Trận",
+        "pageTitle": "Máy tính đảo hợp nhất",
+        "heroTitle": "Máy tính đảo hợp nhất",
+        "homeLink": "Trang chủ",
         "heroCredit": "Bởi 大佬群",
         "languageLabel": "Ngôn ngữ",
         "targetSelectLabel": "Giá trị mục tiêu",
@@ -432,9 +432,9 @@
         "eventLoadFailed": "Không tải được. Hãy tải lại trang."
     },
     "ja": {
-        "pageTitle": "マージアイランド・マトリックス雷計算機",
-        "heroBadge": "マージアイランドツール",
-        "heroTitle": "マトリックス雷計算機",
+        "pageTitle": "マージ島計算機",
+        "heroTitle": "マージ島計算機",
+        "homeLink": "ホーム",
         "heroCredit": "大佬群 制作",
         "languageLabel": "言語",
         "targetSelectLabel": "目標合成値",
@@ -576,9 +576,9 @@
         "eventLoadFailed": "読み込めませんでした。ページを再読み込みしてください。"
     },
     "ko": {
-        "pageTitle": "머지 아일랜드 매트릭스 번개 계산기",
-        "heroBadge": "머지 아일랜드 도구",
-        "heroTitle": "매트릭스 번개 계산기",
+        "pageTitle": "합성 섬 계산기",
+        "heroTitle": "합성 섬 계산기",
+        "homeLink": "홈",
         "heroCredit": "大佬群 제작",
         "languageLabel": "언어",
         "targetSelectLabel": "목표 합성값",
@@ -720,9 +720,9 @@
         "eventLoadFailed": "불러오지 못했습니다. 페이지를 새로 고침하세요."
     },
     "th": {
-        "pageTitle": "เครื่องคำนวณสายฟ้าแบบตาราง Merge Islands",
-        "heroBadge": "เครื่องมือ Merge Islands",
-        "heroTitle": "เครื่องคำนวณสายฟ้าแบบตาราง",
+        "pageTitle": "เครื่องคำนวณเกาะผสาน",
+        "heroTitle": "เครื่องคำนวณเกาะผสาน",
+        "homeLink": "หน้าแรก",
         "heroCredit": "โดย 大佬群",
         "languageLabel": "ภาษา",
         "targetSelectLabel": "ค่าเป้าหมาย",
@@ -864,9 +864,9 @@
         "eventLoadFailed": "โหลดไม่สำเร็จ โปรดรีเฟรชหน้า"
     },
     "id": {
-        "pageTitle": "Kalkulator Petir Matriks Merge Islands",
-        "heroBadge": "Alat Merge Islands",
-        "heroTitle": "Kalkulator Petir Matriks",
+        "pageTitle": "Kalkulator Pulau Gabungan",
+        "heroTitle": "Kalkulator Pulau Gabungan",
+        "homeLink": "Beranda",
         "heroCredit": "Oleh 大佬群",
         "languageLabel": "Bahasa",
         "targetSelectLabel": "Nilai Target",
@@ -1008,9 +1008,9 @@
         "eventLoadFailed": "Gagal memuat. Silakan muat ulang halaman."
     },
     "es": {
-        "pageTitle": "Calculadora de Rayos en Matriz de Merge Islands",
-        "heroBadge": "Herramienta de Merge Islands",
-        "heroTitle": "Calculadora de Rayos en Matriz",
+        "pageTitle": "Calculadora de isla de fusión",
+        "heroTitle": "Calculadora de isla de fusión",
+        "homeLink": "Inicio",
         "heroCredit": "Por 大佬群",
         "languageLabel": "Idioma",
         "targetSelectLabel": "Valor objetivo",
@@ -1152,9 +1152,9 @@
         "eventLoadFailed": "No se pudo cargar. Actualiza la página."
     },
     "pt": {
-        "pageTitle": "Calculadora de Raios em Matriz do Merge Islands",
-        "heroBadge": "Ferramenta Merge Islands",
-        "heroTitle": "Calculadora de Raios em Matriz",
+        "pageTitle": "Calculadora da ilha de fusão",
+        "heroTitle": "Calculadora da ilha de fusão",
+        "homeLink": "Início",
         "heroCredit": "Por 大佬群",
         "languageLabel": "Idioma",
         "targetSelectLabel": "Valor alvo",
