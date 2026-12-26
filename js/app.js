@@ -6,8 +6,8 @@
 
 const EVENTS = {
     island: { module: null },
-    bonsai: { module: "./events/bonsai.js?v=20261222h" },
-    "game-center": { module: "./events/game-center.js?v=20261222h" }
+    bonsai: { module: "./events/bonsai.js?v=20261226a" },
+    "game-center": { module: "./events/game-center.js?v=20261226a" }
 };
 const DEFAULT_EVENT = "island";
 

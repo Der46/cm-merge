@@ -1,9 +1,9 @@
 // Bonsai Base (盆栽基地): the event's start screen. Bonsai Blitz (top left) and the console in the middle
 // (Merge Mates fish bar) open their reward lists in a sheet; the other cartridges are pictures only.
 
-import { loadJson, milestoneList, mountEvent } from "./reward-kit.js?v=20261222h";
-import { rewardSheet, openSheet, hubPanel } from "./hub-kit.js?v=20261222h";
-import { bonsaiHub } from "./bonsai-hub.js?v=20261222h";
+import { loadJson, milestoneList, mountEvent } from "./reward-kit.js?v=20261226a";
+import { rewardSheet, openSheet, hubPanel } from "./hub-kit.js?v=20261226a";
+import { bonsaiHub } from "./bonsai-hub.js?v=20261226a";
 
 let cache = null;
 

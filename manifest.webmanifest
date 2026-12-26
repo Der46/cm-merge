@@ -1,6 +1,6 @@
 {
-    "name": "合併島嶼矩陣閃電計算器",
-    "short_name": "閃電計算器",
+    "name": "合併島嶼計算器",
+    "short_name": "合併島嶼計算器",
     "start_url": "./index.html",
     "display": "standalone",
     "background_color": "#e6f6f3",
